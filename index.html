@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirsten Pan — Roads less traveled</title>
+  <meta name="description" content="Roads less traveled. A curated landscape and travel photography journal by Kirsten Pan — albums, poetry, and remote coordinates across continents." />
+  <meta property="og:title" content="Kirsten Pan — Roads less traveled" />
+  <meta property="og:description" content="A quiet atlas of landscapes, light, and distant horizons by Kirsten Pan." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a100c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ultra-minimal header -->
+  <header class="site-header" id="siteHeader">
+    <button class="brand-home" id="navHome" aria-label="Return to home">
+      <span class="brand-dot"></span>
+      <span class="brand-label">Home</span>
+    </button>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button class="nav-link" id="navAtlas">Atlas</button>
+      <button class="nav-link" id="navAbout">About Me</button>
+    </nav>
+  </header>
+
+  <!-- ==================== VIEW 1: CINEMATIC HOME ==================== -->
+  <main id="viewHome" class="view view-active">
+    <section class="hero" id="hero">
+      <div class="hero-stage" id="heroStage"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">A Visual Anthology</p>
+        <h1 class="hero-title" aria-label="Roads less traveled">
+          <span class="jump-word">Roads</span> <span class="jump-word">less</span> <span class="jump-word">traveled</span>
+        </h1>
+        <p class="hero-signature">
+          <span class="sig-line"></span>
+          <span>Kirsten Pan</span>
+          <span class="sig-line"></span>
+        </p>
+        <div class="hero-actions">
+          <button class="btn-luxe" id="enterAtlasBtn">
+            <span>Explore the Atlas</span>
+            <svg viewBox="0 0 24 12" width="20" height="10" fill="none" stroke="currentColor" stroke-width="1">
+              <line x1="0" y1="6" x2="22" y2="6" />
+              <polyline points="16,1 22,6 16,11" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <span id="heroCaption">—</span>
+        <span class="hero-counter" id="heroCounter">01 / 06</span>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue" role="button" tabindex="0" aria-label="Scroll to atlas">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Minimalist World Atlas -->
+    <section class="atlas-section" id="atlasSection">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Atlas</p>
+        <h2 class="section-title">Select a place to arrive</h2>
+        <p class="section-copy">
+          Each continent opens into a quiet library of albums. Unvisited shores remain softly veiled.
+        </p>
+      </div>
+
+      <div class="map-frame reveal">
+        <svg class="world-map" id="worldMap" viewBox="0 0 1000 540" role="img" aria-label="Minimalist continent map with Arctic">
+          <g class="graticule" aria-hidden="true">
+            <line x1="0" y1="78" x2="1000" y2="78" />
+            <line x1="0" y1="180" x2="1000" y2="180" />
+            <line x1="0" y1="295" x2="1000" y2="295" />
+            <line x1="0" y1="410" x2="1000" y2="410" />
+            <line x1="200" y1="0" x2="200" y2="540" />
+            <line x1="400" y1="0" x2="400" y2="540" />
+            <line x1="600" y1="0" x2="600" y2="540" />
+            <line x1="800" y1="0" x2="800" y2="540" />
+          </g>
+
+          <!-- Arctic / North Pole -->
+          <g class="continent visited arctic-band" data-continent="Arctic" tabindex="0" role="button" aria-label="Explore Arctic">
+            <path d="M220,24 L380,18 L520,22 L660,18 L790,26 L760,54 L610,60 L480,58 L350,58 L248,50 Z" />
+            <text x="500" y="42" class="continent-label">Arctic · North Pole</text>
+            <text x="500" y="55" class="continent-count" data-count-for="Arctic">—</text>
+          </g>
+
+          <!-- North America -->
+          <g class="continent visited" data-continent="North America" tabindex="0" role="button" aria-label="Explore North America">
+            <path d="M84,126 L128,100 L198,92 L256,104 L288,134 L268,158 L250,178 L272,198 L244,226 L218,246 L204,268 L224,284 L236,298 L220,306 L194,284 L172,256 L154,230 L126,214 L108,192 L92,166 L72,148 Z" />
+            <path d="M294,82 L348,76 L362,104 L334,128 L302,116 Z" class="island" />
+            <path d="M242,270 L264,272 L268,280 L246,279 Z" class="island" />
+            <text x="176" y="192" class="continent-label">North America</text>
+            <text x="176" y="210" class="continent-count" data-count-for="North America">—</text>
+          </g>
+
+          <!-- South America (WIP) -->
+          <g class="continent wip" data-continent="South America" tabindex="0" role="button" aria-label="South America — waiting to be explored">
+            <path d="M250,308 L294,304 L336,332 L348,368 L322,410 L294,448 L272,472 L258,460 L264,416 L246,378 L234,342 Z" />
+            <text x="292" y="376" class="continent-label">South America</text>
+            <text x="292" y="393" class="continent-count">WIP</text>
+          </g>
+
+          <!-- Europe -->
+          <g class="continent visited" data-continent="Europe" tabindex="0" role="button" aria-label="Explore Europe">
+            <path d="M446,142 L478,116 L516,104 L548,118 L560,148 L544,178 L516,192 L494,196 L468,206 L444,194 L436,172 Z" />
+            <path d="M432,156 L444,152 L446,170 L432,172 Z" class="island" />
+            <path d="M416,118 L434,114 L438,126 L420,128 Z" class="island" />
+            <text x="498" y="156" class="continent-label">Europe</text>
+            <text x="498" y="173" class="continent-count" data-count-for="Europe">—</text>
+          </g>
+
+          <!-- Africa -->
+          <g class="continent visited" data-continent="Africa" tabindex="0" role="button" aria-label="Explore Africa">
+            <path d="M440,222 L498,214 L554,232 L584,264 L574,308 L552,354 L528,406 L500,418 L478,378 L466,326 L432,292 L422,256 Z" />
+            <path d="M578,364 L592,368 L586,398 L572,390 Z" class="island" />
+            <text x="506" y="304" class="continent-label">Africa</text>
+            <text x="506" y="322" class="continent-count" data-count-for="Africa">—</text>
+          </g>
+
+          <!-- Asia -->
+          <g class="continent visited" data-continent="Asia" tabindex="0" role="button" aria-label="Explore Asia">
+            <path d="M556,118 L628,102 L724,108 L808,130 L842,160 L806,192 L788,226 L760,254 L732,278 L704,262 L674,294 L646,286 L628,254 L588,244 L562,218 L550,182 Z" />
+            <path d="M808,214 L824,218 L820,244 L802,240 Z" class="island" />
+            <path d="M726,302 L768,310 L764,322 L724,316 Z" class="island" />
+            <text x="692" y="194" class="continent-label">Asia</text>
+            <text x="692" y="212" class="continent-count" data-count-for="Asia">—</text>
+          </g>
+
+          <!-- Oceania (WIP) -->
+          <g class="continent wip" data-continent="Oceania" tabindex="0" role="button" aria-label="Oceania — waiting to be explored">
+            <path d="M768,344 L826,338 L866,366 L868,404 L832,426 L782,414 L758,384 Z" />
+            <path d="M894,416 L908,426 L898,452 L884,442 Z" class="island" />
+            <text x="815" y="384" class="continent-label">Oceania</text>
+            <text x="815" y="401" class="continent-count">WIP</text>
+          </g>
+
+          <!-- Antarctica (WIP) -->
+          <g class="continent wip" data-continent="Antarctica" tabindex="0" role="button" aria-label="Antarctica — waiting to be explored">
+            <path d="M180,498 L286,486 L402,492 L528,482 L660,490 L772,486 L844,504 L806,522 L222,522 Z" />
+            <text x="512" y="509" class="continent-label">Antarctica · Waiting to be explored</text>
+          </g>
+        </svg>
+
+        <div class="map-legend">
+          <span><i class="dot dot-visited"></i> Explored</span>
+          <span><i class="dot dot-wip"></i> Waiting to be Explored</span>
+        </div>
+      </div>
+
+      <div class="chapter-cards reveal" id="continentStrip"></div>
+    </section>
+
+    <!-- No Man's Land Special Section -->
+    <section class="nml-banner-section">
+      <div class="nml-banner reveal">
+        <div class="nml-banner-media" id="nmlBannerImg"></div>
+        <div class="nml-banner-copy">
+          <p class="eyebrow">Special Collection</p>
+          <h2 class="section-title">No Man's Land</h2>
+          <p class="section-copy">
+            Pure wilderness — deserts, spires, dark-sky basins, and silent canyons with no houses or human traces. Documented with exact location, latitude, and longitude.
+          </p>
+          <button class="btn-luxe" id="openNmlBtn">
+            <span>Open Journal</span>
+            <svg viewBox="0 0 24 12" width="18" height="9" fill="none" stroke="currentColor" stroke-width="1">
+              <line x1="0" y1="6" x2="22" y2="6" />
+              <polyline points="16,1 22,6 16,11" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <div class="notes-inner reveal">
+        <blockquote class="notes-poem">
+          “Between the trees that remember the rain<br />
+          and the glass that holds the final blue,<br />
+          every frame is a quiet door left ajar.”
+        </blockquote>
+        <p class="notes-meta" id="archiveStats">20+ national parks · 50+ destinations</p>
+        <p class="notes-sub">UK &amp; Japan chapters arriving soon.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© <span id="yearNow"></span> Kirsten Pan</span>
+      <span>Roads less traveled</span>
+    </footer>
+  </main>
+
+  <!-- ==================== VIEW 2: CONTINENT ALBUMS DIRECTORY ==================== -->
+  <section id="viewContinent" class="view view-continent" aria-hidden="true">
+    <div class="chapter-hero">
+      <div class="chapter-hero-bg" id="contHeroBg"></div>
+      <div class="chapter-hero-vignette"></div>
+
+      <button class="back-btn" id="contBack">
+        <svg viewBox="0 0 24 12" width="18" height="9" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="24" y1="6" x2="2" y2="6" />
+          <polyline points="8,1 2,6 8,11" />
+        </svg>
+        <span>Return to Atlas</span>
+      </button>
+
+      <div class="chapter-hero-content">
+        <p class="eyebrow" id="contCoords">—</p>
+        <h1 class="chapter-title" id="contTitle">—</h1>
+        <p class="chapter-poem" id="contPoem">—</p>
+      </div>
+    </div>
+
+    <div class="albums-wrap">
+      <div class="section-head" style="margin-bottom: 44px;">
+        <p class="eyebrow">Albums &amp; Journals</p>
+        <h2 class="section-title" id="contAlbumsHeading">Choose a story</h2>
+      </div>
+      <div class="albums-grid" id="albumsGrid"></div>
+    </div>
+
+    <footer class="site-footer">
+      <button class="nav-link" id="contBackBottom">← Back to Atlas</button>
+      <span>Roads less traveled</span>
+    </footer>
+  </section>
+
+  <!-- ==================== VIEW 3: INDIVIDUAL ALBUM BLOG ==================== -->
+  <section id="viewAlbum" class="view view-album" aria-hidden="true">
+    <!-- Single tiny floating bar shown on scroll: never blocks content -->
+    <div class="top-slim-bar" id="slimBar">
+      <button class="slim-link" id="slimBack">← Back</button>
+      <span class="slim-title" id="slimTitle">—</span>
+      <button class="slim-link" id="slimTop">↑ Back to top</button>
+    </div>
+
+    <div class="album-hero">
+      <div class="album-hero-bg" id="albumHeroBg"></div>
+      <div class="chapter-hero-vignette"></div>
+
+      <button class="back-btn" id="albumBack">
+        <svg viewBox="0 0 24 12" width="18" height="9" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="24" y1="6" x2="2" y2="6" />
+          <polyline points="8,1 2,6 8,11" />
+        </svg>
+        <span id="albumBackLabel">Back</span>
+      </button>
+
+      <div class="chapter-hero-content">
+        <p class="eyebrow" id="albumEyebrow">—</p>
+        <h1 class="chapter-title" id="albumTitle">—</h1>
+        <p class="chapter-poem" id="albumPoem">—</p>
+      </div>
+    </div>
+
+    <!-- True uncropped luxury blog flow -->
+    <article class="blog-article" id="blogArticle"></article>
+
+    <footer class="site-footer">
+      <button class="nav-link" id="albumBackBottom">← Back to Albums</button>
+      <button class="nav-link" id="albumTopBottom">↑ Back to top</button>
+    </footer>
+  </section>
+
+  <!-- ==================== VIEW 4: ABOUT ME PAGE ==================== -->
+  <section id="viewAbout" class="view view-about" aria-hidden="true">
+    <div class="about-wrap">
+      <button class="back-btn about-back" id="aboutBack">
+        <svg viewBox="0 0 24 12" width="18" height="9" fill="none" stroke="currentColor" stroke-width="1">
+          <line x1="24" y1="6" x2="2" y2="6" />
+          <polyline points="8,1 2,6 8,11" />
+        </svg>
+        <span>Return Home</span>
+      </button>
+
+      <div class="about-grid">
+        <div class="about-photo" id="aboutPhoto"></div>
+        <div class="about-copy">
+          <p class="eyebrow">About Me</p>
+          <h1 class="about-title">Kirsten Pan</h1>
+          <p class="about-sub" id="aboutSub">Traveler · Observer · Collector of Quiet Light</p>
+          <div class="about-rule"></div>
+          <div id="aboutBody"></div>
+          <p class="about-stats" id="aboutStats">20+ national parks · 50+ destinations</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span>© Kirsten Pan</span>
+      <span>Roads less traveled</span>
+    </footer>
+  </section>
+
+  <!-- ==================== AMAN-STYLE ARRIVAL TRANSITION ==================== -->
+  <div class="arrival-veil" id="arrivalVeil" aria-hidden="true">
+    <div class="arrival-bg" id="arrivalBg"></div>
+    <div class="arrival-dim"></div>
+    <div class="arrival-card">
+      <span class="arrival-eyebrow">Arriving</span>
+      <h2 class="arrival-dest" id="arrivalDest">—</h2>
+      <div class="arrival-line"></div>
+      <span class="arrival-coords" id="arrivalCoords">—</span>
+    </div>
+  </div>
+
+  <!-- ==================== WIP MODAL ==================== -->
+  <div class="wip-modal" id="wipModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="wip-card">
+      <p class="eyebrow">Work in Progress · Uncharted</p>
+      <h2 class="wip-title" id="wipTitle">Antarctica</h2>
+      <p class="wip-text" id="wipText">Waiting to be explored.</p>
+      <button class="btn-luxe" id="wipClose">Return to Atlas</button>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX (optional zoom) ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lb-tools">
+      <button class="lb-tool" id="lbRotate" title="Rotate 90°">↻ Rotate</button>
+      <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    </div>
+    <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <button class="lb-arrow lb-next" id="lbNext" aria-label="Next photo">›</button>
+    <div class="lb-stage"><img id="lbImg" src="" alt="" /></div>
+    <div class="lb-caption">
+      <div>
+        <p class="lb-dest" id="lbDest">—</p>
+        <p class="lb-coords" id="lbCoords"></p>
+      </div>
+      <div>
+        <p class="lb-specs" id="lbSpecs"></p>
+        <p class="lb-date" id="lbDate"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

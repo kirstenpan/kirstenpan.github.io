@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kirstenpan.github.io/sitemap.xml

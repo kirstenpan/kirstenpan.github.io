@@ -1,0 +1,52 @@
+{
+  "_note": "Edit any chapter poem, destination verse, or About Me introduction here.",
+  "about": {
+    "title": "About Me",
+    "subtitle": "Kirsten Pan · Traveler, Observer, Quiet Collector of Light",
+    "paragraphs": [
+      "Placeholder for your self-introduction — send me a few lines whenever you are ready, and I will place them right here.",
+      "This space holds the quiet hours between destinations: pine forests at dusk, empty desert roads, northern winters, and small pauses that felt worth keeping."
+    ]
+  },
+  "continents": {
+    "North America": {
+      "coords": "44° N · 110° W",
+      "poem": "Long highways unspool like quiet film through red stone and cedar dusk — where silence grows as tall as the Sierra."
+    },
+    "Europe": {
+      "coords": "59° N · 18° E",
+      "poem": "Beneath low silver skies and frost-quiet harbors, the northern hours linger long after the lanterns wake."
+    },
+    "Arctic": {
+      "coords": "66.5° N · 25.8° E",
+      "poem": "Above the timberline where breath turns crystalline, the horizon holds a pale blue stillness that feels outside of time."
+    },
+    "Africa": {
+      "coords": "31° N · 07° W",
+      "poem": "Warm earth holds the last amber of the sun; shadows fold across courtyards like silk from another century."
+    },
+    "Asia": {
+      "coords": "30° N · 114° E",
+      "poem": "Where old rivers carry lantern reflections into the dark, familiar streets glow softly between past and present."
+    },
+    "No Man's Land": {
+      "coords": "Remote Coordinates · Wild Earth",
+      "poem": "Places measured only in wind, latitude, and sky — where no road sign speaks and the silence arrives first."
+    }
+  },
+  "snippets": [
+    "Light lingered a moment longer than the wind.",
+    "Even at the edge of the map, the evening felt unhurried.",
+    "Standing still long enough to hear the valley breathe.",
+    "Between dusk and dark, stone remembers the afternoon sun.",
+    "Quiet coordinates held softly in winter air.",
+    "The horizon softened, and everything unnecessary disappeared.",
+    "A pause between departures, framed in low amber light.",
+    "Where the road thinned out, the sky widened."
+  ],
+  "wip": {
+    "Antarctica": "Waiting to be explored. A continent of blue ice, cathedral silence, and light that never sets — reserved for a future chapter.",
+    "Oceania": "Waiting to be explored. Distant coasts, southern stars, and open water still unwritten on this atlas.",
+    "South America": "Waiting to be explored. Granite towers, high clouds, and winds waiting patiently at the edge of the map."
+  }
+}
