@@ -37,7 +37,7 @@ async function init() {
   observeReveals();
 
   const stats = `${state.data.totalPhotos} photographs · 20+ national parks · 50+ destinations`;
-  qs("#archiveStats").textContent = stats;
+  qs("#archiveStats").textContent = `${state.data.totalPhotos} photographs · 20+ national parks · 100+ destinations`;
   qs("#aboutStats").textContent = stats;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   restoreRouteFromHash();
