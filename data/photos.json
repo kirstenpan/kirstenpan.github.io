@@ -1,204 +1,214 @@
 {
-  "totalPhotos": 598,
+  "totalPhotos": 624,
   "continents": [
     {
       "name": "North America",
-      "count": 382,
+      "count": 397,
       "hero": "grand-teton-9854637a27",
       "destinations": [
         {
           "name": "Acadia National Park",
-          "count": 7,
+          "count": 14,
           "hero": "acadia-national-park-fc6b13bbdf"
         },
         {
           "name": "Arches & Moab",
-          "count": 10,
+          "count": 20,
           "hero": "arches-moab-093b4188e6"
         },
         {
           "name": "Area 51",
-          "count": 12,
+          "count": 24,
           "hero": "north-america-d47b867db4"
         },
         {
           "name": "Boulder Mountain & Escalante",
-          "count": 1,
+          "count": 2,
           "hero": "archive2-zion-8c1cc"
         },
         {
           "name": "Bryce Canyon",
-          "count": 2,
+          "count": 4,
           "hero": "bryce-canyon-dadec46f01"
         },
         {
           "name": "Capitol Reef",
-          "count": 3,
+          "count": 6,
           "hero": "archive2-capitol-68d70"
         },
         {
           "name": "Cherry Springs",
-          "count": 6,
+          "count": 12,
           "hero": "cherry-springs-f0ba8225c1"
         },
         {
           "name": "Chicago",
-          "count": 22,
+          "count": 44,
           "hero": "chicago-cea97c15a7"
         },
         {
           "name": "Crater Lake",
-          "count": 9,
+          "count": 18,
           "hero": "crater-lake-img_7324"
         },
         {
           "name": "Death Valley",
-          "count": 15,
+          "count": 35,
           "hero": "death-valley-277b430bd5"
         },
         {
           "name": "Eastern Sierra",
-          "count": 7,
+          "count": 14,
           "hero": "north-america-22a01927e9"
         },
         {
           "name": "Grand Canyon",
-          "count": 5,
+          "count": 10,
           "hero": "grand-canyon-6eadadd9be"
         },
         {
           "name": "Grand Teton",
-          "count": 32,
+          "count": 64,
           "hero": "grand-teton-9d7a4fae88"
         },
         {
           "name": "Joshua Tree",
-          "count": 2,
+          "count": 8,
           "hero": "north-america-7ff363cc86"
         },
         {
           "name": "Las Vegas",
-          "count": 8,
+          "count": 16,
           "hero": "las-vegas-bc20e75f48"
         },
         {
           "name": "Lassen Volcanic",
-          "count": 4,
+          "count": 8,
           "hero": "lassen-volcanic-c6789767b3"
         },
         {
           "name": "Long Dong Silver",
-          "count": 10,
+          "count": 20,
           "hero": "grand-canyon-c84900062a"
         },
         {
           "name": "Long Island",
-          "count": 17,
+          "count": 34,
           "hero": "new-york-2f08f26d2f"
         },
         {
           "name": "Los Angeles",
-          "count": 3,
+          "count": 7,
           "hero": "southern-california-e209369f53"
         },
         {
           "name": "Mars Desert Research Station & Factory Butte",
-          "count": 5,
+          "count": 10,
           "hero": "archive2-factorybutte-d8a5f"
         },
         {
           "name": "Miami & Everglades",
-          "count": 13,
+          "count": 26,
           "hero": "miami-everglades-0e0a8377ca"
         },
         {
           "name": "Mojave",
-          "count": 13,
+          "count": 26,
           "hero": "mojave-421a7ff9ed"
         },
         {
           "name": "Mount Whitney",
-          "count": 2,
+          "count": 4,
           "hero": "sequoia-sierra-b6e47f710c"
         },
         {
           "name": "New Mexico",
-          "count": 8,
+          "count": 16,
           "hero": "new-mexico-647be90580"
         },
         {
           "name": "New York City",
-          "count": 44,
+          "count": 88,
           "hero": "new-york-fa3947ac8d"
         },
         {
+          "name": "Niagara Falls",
+          "count": 3,
+          "hero": "archive2-niagra-fall2-b0447"
+        },
+        {
           "name": "North Carolina",
-          "count": 5,
+          "count": 10,
           "hero": "north-carolina-ff4e9b240b"
         },
         {
           "name": "Northeast Woodlands",
-          "count": 22,
+          "count": 44,
           "hero": "northeast-woodlands-1cc5ba6444"
         },
         {
           "name": "Page & Horseshoe Bend",
-          "count": 5,
+          "count": 10,
           "hero": "page-horseshoe-bend-8ec318c7a4"
         },
         {
           "name": "Pebble Beach & Carmel-by-the-Sea",
-          "count": 13,
+          "count": 26,
           "hero": "big-sur---carmel-6da91259d3"
         },
         {
           "name": "Portland, Maine",
-          "count": 9,
+          "count": 18,
           "hero": "portland-maine-073e2e562c"
         },
         {
           "name": "Redwood",
-          "count": 7,
+          "count": 14,
           "hero": "redwood-296c1b583e"
         },
         {
           "name": "Saguaro",
-          "count": 4,
+          "count": 8,
           "hero": "north-america-02b7b087ce"
         },
         {
           "name": "Sequoia & Sierra",
-          "count": 4,
+          "count": 8,
           "hero": "mojave-bc2268bc91"
         },
         {
           "name": "Southern California",
-          "count": 3,
+          "count": 6,
           "hero": "southern-california-3b6b014b41"
         },
         {
           "name": "Utah",
-          "count": 5,
+          "count": 10,
           "hero": "north-america-881dc140ce"
         },
         {
+          "name": "Virginia",
+          "count": 2,
+          "hero": "archive2-virginia-82240"
+        },
+        {
           "name": "Washington, D.C.",
-          "count": 3,
+          "count": 6,
           "hero": "washington-d-c-2b400338c0"
         },
         {
           "name": "White Sands",
-          "count": 11,
+          "count": 22,
           "hero": "white-sands-327d877f7f"
         },
         {
           "name": "Yellowstone",
-          "count": 20,
+          "count": 40,
           "hero": "yellowstone-f23475ffdf"
         },
         {
           "name": "Yosemite",
-          "count": 11,
+          "count": 22,
           "hero": "yosemite-459af4d64b"
         }
       ]
@@ -210,32 +220,32 @@
       "destinations": [
         {
           "name": "Denmark",
-          "count": 28,
+          "count": 56,
           "hero": "copenhagen-0747ec55c0"
         },
         {
           "name": "Finland",
-          "count": 20,
+          "count": 40,
           "hero": "helsinki-650e6a7368"
         },
         {
           "name": "France",
-          "count": 10,
+          "count": 20,
           "hero": "paris-0ec7982d7b"
         },
         {
           "name": "Norway",
-          "count": 13,
+          "count": 26,
           "hero": "oslo-norway-5375e0cd70"
         },
         {
           "name": "Sweden",
-          "count": 26,
+          "count": 52,
           "hero": "stockholm-1e38463cc0"
         },
         {
           "name": "United Kingdom",
-          "count": 9,
+          "count": 18,
           "hero": "united-kingdom-24de0dfba1"
         }
       ]
@@ -247,7 +257,7 @@
       "destinations": [
         {
           "name": "Arctic Lapland",
-          "count": 19,
+          "count": 38,
           "hero": "arctic-lapland-ca726eedf2"
         }
       ]
@@ -259,45 +269,55 @@
       "destinations": [
         {
           "name": "Casablanca",
-          "count": 3,
+          "count": 6,
           "hero": "casablanca-07e38ab7bd"
         },
         {
           "name": "Marrakech",
-          "count": 27,
+          "count": 54,
           "hero": "marrakech-7ebeb6b6cf"
         }
       ]
     },
     {
       "name": "Asia",
-      "count": 48,
+      "count": 59,
       "hero": "wuhan-eb389c9a62",
       "destinations": [
         {
           "name": "Guangzhou",
-          "count": 12,
+          "count": 24,
           "hero": "guangzhou-47b6ccac36"
         },
         {
           "name": "Hunan",
-          "count": 1,
+          "count": 2,
           "hero": "hunan-65935324d9"
         },
         {
           "name": "Japan",
-          "count": 20,
+          "count": 40,
           "hero": "wuhan-eb389c9a62"
         },
         {
           "name": "Qatar",
-          "count": 3,
+          "count": 6,
           "hero": "qatar-d82908beeb"
         },
         {
+          "name": "Vietnam",
+          "count": 3,
+          "hero": "archive2-vietnam-8d03c"
+        },
+        {
           "name": "Wuhan",
-          "count": 12,
+          "count": 24,
           "hero": "wuhan-68bed62d21"
+        },
+        {
+          "name": "Xinjiang",
+          "count": 8,
+          "hero": "archive2-xingjiang-51494"
         }
       ]
     },
@@ -308,17 +328,17 @@
       "destinations": [
         {
           "name": "Jamaica",
-          "count": 4,
+          "count": 8,
           "hero": "caribbean-2a428c8ae1"
         },
         {
           "name": "Puerto Rico",
-          "count": 7,
+          "count": 14,
           "hero": "caribbean-5fe1f9a69b"
         },
         {
           "name": "Virgin Islands",
-          "count": 2,
+          "count": 4,
           "hero": "caribbean-2227f247a2"
         }
       ]
@@ -11606,6 +11626,518 @@
       "coords": "38.32° N, 111.37° W",
       "noMansLand": false,
       "caption": "Red rock country"
+    },
+    {
+      "id": "archive2-death-valley-bad-water-6b071",
+      "continent": "North America",
+      "destination": "Death Valley",
+      "src": "assets/photos/archive2-death-valley-bad-water-6b071.jpg",
+      "thumb": "assets/thumbs/archive2-death-valley-bad-water-6b071.webp",
+      "width": 5712,
+      "height": 3213,
+      "ratio": 1.778,
+      "orientation": "landscape",
+      "date": "2026.06.23",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 24mm · f/1.78 · 1/17544s · ISO 80",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "death valley bad water.JPG",
+      "coords": "36.23° N, 116.77° W",
+      "noMansLand": false,
+      "caption": "Badwater Basin",
+      "nationalPark": "Death Valley",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-death-valley2-artist-62e4b",
+      "continent": "North America",
+      "destination": "Death Valley",
+      "src": "assets/photos/archive2-death-valley2-artist-62e4b.jpg",
+      "thumb": "assets/thumbs/archive2-death-valley2-artist-62e4b.webp",
+      "width": 3213,
+      "height": 5712,
+      "ratio": 0.562,
+      "orientation": "portrait",
+      "date": "2026.06.23",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 24mm · f/1.78 · 1/9091s · ISO 80",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "death valley2 artist.JPG",
+      "coords": "36.36° N, 116.80° W",
+      "noMansLand": false,
+      "caption": "Artist’s Palette",
+      "nationalPark": "Death Valley",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-death-valley2-4ab49",
+      "continent": "North America",
+      "destination": "Death Valley",
+      "src": "assets/photos/archive2-death-valley2-4ab49.jpg",
+      "thumb": "assets/thumbs/archive2-death-valley2-4ab49.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.23",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 16mm · f/2.2 · 1/1050s · ISO 20",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "death valley2.JPG",
+      "coords": "36.61° N, 117.12° W",
+      "noMansLand": false,
+      "caption": "Mesquite Flat dunes",
+      "nationalPark": "Death Valley",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-death-valley3-3efa4",
+      "continent": "North America",
+      "destination": "Death Valley",
+      "src": "assets/photos/archive2-death-valley3-3efa4.jpg",
+      "thumb": "assets/thumbs/archive2-death-valley3-3efa4.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.23",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 24mm · f/1.78 · 1/17544s · ISO 80",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "death valley3.JPG",
+      "coords": "36.42° N, 116.81° W",
+      "noMansLand": false,
+      "caption": "Golden Canyon badlands",
+      "nationalPark": "Death Valley",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-death-vally-323ac",
+      "continent": "North America",
+      "destination": "Death Valley",
+      "src": "assets/photos/archive2-death-vally-323ac.jpg",
+      "thumb": "assets/thumbs/archive2-death-vally-323ac.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.23",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 14mm · f/2.2 · 1/1431s · ISO 20",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "death vally.JPG",
+      "coords": "36.61° N, 117.12° W",
+      "noMansLand": false,
+      "caption": "Mesquite Flat desert tree",
+      "nationalPark": "Death Valley",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-joshua-2-9f0b1",
+      "continent": "North America",
+      "destination": "Joshua Tree",
+      "src": "assets/photos/archive2-joshua-2-9f0b1.jpg",
+      "thumb": "assets/thumbs/archive2-joshua-2-9f0b1.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.28",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 20mm · f/2.2 · 1/770s · ISO 32",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "joshua 2.JPG",
+      "coords": "34.00° N, 116.06° W",
+      "noMansLand": false,
+      "caption": "Boulder passage",
+      "nationalPark": "Joshua Tree",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-joshua-3-a1342",
+      "continent": "North America",
+      "destination": "Joshua Tree",
+      "src": "assets/photos/archive2-joshua-3-a1342.jpg",
+      "thumb": "assets/thumbs/archive2-joshua-3-a1342.webp",
+      "width": 3760,
+      "height": 5014,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.28",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 24mm · f/1.78 · 1/9091s · ISO 80",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "joshua 3.JPG",
+      "coords": "33.99° N, 116.02° W",
+      "noMansLand": false,
+      "caption": "Granite boulders beside the trail",
+      "nationalPark": "Joshua Tree",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-joshua-4-0a5ab",
+      "continent": "North America",
+      "destination": "Joshua Tree",
+      "src": "assets/photos/archive2-joshua-4-0a5ab.jpg",
+      "thumb": "assets/thumbs/archive2-joshua-4-0a5ab.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.28",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 19mm · f/2.2 · 1/985s · ISO 20",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "joshua 4.JPG",
+      "coords": "34.03° N, 116.14° W",
+      "noMansLand": false,
+      "caption": "Joshua tree beneath the midday sun",
+      "nationalPark": "Joshua Tree",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-joshua-5461e",
+      "continent": "North America",
+      "destination": "Joshua Tree",
+      "src": "assets/photos/archive2-joshua-5461e.jpg",
+      "thumb": "assets/thumbs/archive2-joshua-5461e.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.28",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 24mm · f/1.78 · 1/7353s · ISO 80",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "joshua.JPG",
+      "coords": "34.08° N, 116.04° W",
+      "noMansLand": false,
+      "caption": "Park entrance",
+      "nationalPark": "Joshua Tree",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-los-angelas-d6359",
+      "continent": "North America",
+      "destination": "Los Angeles",
+      "src": "assets/photos/archive2-los-angelas-d6359.jpg",
+      "thumb": "assets/thumbs/archive2-los-angelas-d6359.webp",
+      "width": 4284,
+      "height": 5712,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2026.06.29",
+      "year": "2026",
+      "camera": "iPhone 17 Pro · 24mm · f/1.78 · 1/60s · ISO 400",
+      "model": "iPhone 17 Pro",
+      "sourceFile": "los angelas.JPG",
+      "coords": "34.09° N, 118.34° W",
+      "noMansLand": false,
+      "caption": "Studio console"
+    },
+    {
+      "id": "archive2-niagra-fall-8b28c",
+      "continent": "North America",
+      "destination": "Niagara Falls",
+      "src": "assets/photos/archive2-niagra-fall-8b28c.jpg",
+      "thumb": "assets/thumbs/archive2-niagra-fall-8b28c.webp",
+      "width": 1206,
+      "height": 1476,
+      "ratio": 0.817,
+      "orientation": "portrait",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "Niagra fall.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Niagara river lookout"
+    },
+    {
+      "id": "archive2-niagra-fall2-b0447",
+      "continent": "North America",
+      "destination": "Niagara Falls",
+      "src": "assets/photos/archive2-niagra-fall2-b0447.jpg",
+      "thumb": "assets/thumbs/archive2-niagra-fall2-b0447.webp",
+      "width": 1206,
+      "height": 886,
+      "ratio": 1.361,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "Niagra fall2.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "The falls beneath a cloudy sky"
+    },
+    {
+      "id": "archive2-niagra-fall4-6f936",
+      "continent": "North America",
+      "destination": "Niagara Falls",
+      "src": "assets/photos/archive2-niagra-fall4-6f936.jpg",
+      "thumb": "assets/thumbs/archive2-niagra-fall4-6f936.webp",
+      "width": 1206,
+      "height": 889,
+      "ratio": 1.357,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "Niagra fall4.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Waterfall mist and skyline"
+    },
+    {
+      "id": "archive2-vietnam-8d03c",
+      "continent": "Asia",
+      "destination": "Vietnam",
+      "src": "assets/photos/archive2-vietnam-8d03c.jpg",
+      "thumb": "assets/thumbs/archive2-vietnam-8d03c.webp",
+      "width": 1206,
+      "height": 1185,
+      "ratio": 1.018,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "vietnam.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Palm-framed waterfront"
+    },
+    {
+      "id": "archive2-vietnam2-1e263",
+      "continent": "Asia",
+      "destination": "Vietnam",
+      "src": "assets/photos/archive2-vietnam2-1e263.jpg",
+      "thumb": "assets/thumbs/archive2-vietnam2-1e263.webp",
+      "width": 1206,
+      "height": 1194,
+      "ratio": 1.01,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "vietnam2.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Evening on the water"
+    },
+    {
+      "id": "archive2-vietnam3-12eac",
+      "continent": "Asia",
+      "destination": "Vietnam",
+      "src": "assets/photos/archive2-vietnam3-12eac.jpg",
+      "thumb": "assets/thumbs/archive2-vietnam3-12eac.webp",
+      "width": 1206,
+      "height": 1190,
+      "ratio": 1.013,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "vietnam3.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Garden terrace"
+    },
+    {
+      "id": "archive2-virginia-82240",
+      "continent": "North America",
+      "destination": "Virginia",
+      "src": "assets/photos/archive2-virginia-82240.jpg",
+      "thumb": "assets/thumbs/archive2-virginia-82240.webp",
+      "width": 1206,
+      "height": 880,
+      "ratio": 1.37,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "virginia.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Blue Ridge cabin porch"
+    },
+    {
+      "id": "archive2-virginia2-8487b",
+      "continent": "North America",
+      "destination": "Virginia",
+      "src": "assets/photos/archive2-virginia2-8487b.jpg",
+      "thumb": "assets/thumbs/archive2-virginia2-8487b.webp",
+      "width": 1206,
+      "height": 960,
+      "ratio": 1.256,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "virginia2.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "A quiet afternoon on the porch"
+    },
+    {
+      "id": "archive2-xingjiang-51494",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang-51494.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang-51494.webp",
+      "width": 1206,
+      "height": 782,
+      "ratio": 1.542,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Mountain foothills beneath a clear sky"
+    },
+    {
+      "id": "archive2-xingjiang2-294c4",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang2-294c4.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang2-294c4.webp",
+      "width": 1206,
+      "height": 782,
+      "ratio": 1.542,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang2.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Wildflowers on the plateau"
+    },
+    {
+      "id": "archive2-xingjiang3-da882",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang3-da882.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang3-da882.webp",
+      "width": 1206,
+      "height": 791,
+      "ratio": 1.525,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang3.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Stony shore by the water"
+    },
+    {
+      "id": "archive2-xingjiang4-80575",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang4-80575.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang4-80575.webp",
+      "width": 1206,
+      "height": 878,
+      "ratio": 1.374,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang4.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Highway through the open valley"
+    },
+    {
+      "id": "archive2-xingjiang5-90659",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang5-90659.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang5-90659.webp",
+      "width": 1206,
+      "height": 876,
+      "ratio": 1.377,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang5.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Clouds over the mountain lake"
+    },
+    {
+      "id": "archive2-xingjiang6-828a2",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang6-828a2.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang6-828a2.webp",
+      "width": 1206,
+      "height": 886,
+      "ratio": 1.361,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang6.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Horseback ride in the grasslands"
+    },
+    {
+      "id": "archive2-xingjiang7-19879",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang7-19879.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang7-19879.webp",
+      "width": 1206,
+      "height": 882,
+      "ratio": 1.367,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang7.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Wetlands beneath the distant mountains"
+    },
+    {
+      "id": "archive2-xingjiang8-dda96",
+      "continent": "Asia",
+      "destination": "Xinjiang",
+      "src": "assets/photos/archive2-xingjiang8-dda96.jpg",
+      "thumb": "assets/thumbs/archive2-xingjiang8-dda96.webp",
+      "width": 1206,
+      "height": 885,
+      "ratio": 1.363,
+      "orientation": "landscape",
+      "date": "2026.12.26",
+      "year": "2026",
+      "camera": "",
+      "model": "",
+      "sourceFile": "XingJiang8.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Red canyon walls"
     }
   ],
   "noMansLandCount": 30,
@@ -11617,7 +12149,7 @@
     "grand-canyon-c21397c8d2",
     "new-mexico-647be90580"
   ],
-  "nationalParksCount": 159,
+  "nationalParksCount": 168,
   "nationalParkNames": [
     "Crater Lake",
     "Death Valley",
