@@ -43,13 +43,13 @@ async function init() {
 
 /* ================= HERO ================= */
 function pickHeroFrames() {
-  const preferredIds = [
-    "grand-teton-9d7a4fae88",       // Jackson Lake and the Teton Range
-    "grand-canyon-c84900062a",      // User-selected No Man's Land cover
-    "capitol-reef-236b88f7f7", // Red rock formations
-    "yellowstone-523525610d",       // Yellowstone lakeshore
-    "death-valley-6f20164cf2",      // Death Valley basin
-    "grand-teton-4b10c73c0b"        // Snake River through the Tetons
+  const preferredIds = state.data.homeHeroIds || [
+    "mojave-421a7ff9ed",
+    "yellowstone-f23475ffdf",
+    "grand-teton-b6845873fe",
+    "grand-canyon-c84900062a",
+    "grand-canyon-c21397c8d2",
+    "new-mexico-647be90580"
   ];
   return preferredIds.map((id) => state.photoById[id]).filter(Boolean);
 }
@@ -77,8 +77,10 @@ function buildHero() {
     const slides = qsa(".hero-slide");
     if (!slides.length) return;
     slides[state.heroIndex].classList.remove("active");
+    slides[state.heroIndex].style.transform = "scale(1.08)";
     state.heroIndex = (state.heroIndex + 1) % slides.length;
     const next = slides[state.heroIndex];
+    next.style.transform = "";
     next.classList.remove("active");
     void next.offsetWidth;
     next.classList.add("active");

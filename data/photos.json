@@ -1,9 +1,9 @@
 {
-  "totalPhotos": 560,
+  "totalPhotos": 566,
   "continents": [
     {
       "name": "North America",
-      "count": 357,
+      "count": 363,
       "hero": "grand-teton-9854637a27",
       "destinations": [
         {
@@ -84,7 +84,7 @@
         {
           "name": "Long Dong Silver",
           "count": 12,
-          "hero": "capitol-reef-236b88f7f7"
+          "hero": "grand-canyon-c84900062a"
         },
         {
           "name": "Long Island",
@@ -153,7 +153,7 @@
         },
         {
           "name": "Sequoia & Sierra",
-          "count": 4,
+          "count": 2,
           "hero": "sequoia-sierra-b6e47f710c"
         },
         {
@@ -173,8 +173,8 @@
         },
         {
           "name": "White Sands",
-          "count": 5,
-          "hero": "white-sands-327d877f7f"
+          "count": 11,
+          "hero": "white-sands-upload-img-5753"
         },
         {
           "name": "Yellowstone",
@@ -185,6 +185,16 @@
           "name": "Yosemite",
           "count": 11,
           "hero": "yosemite-459af4d64b"
+        },
+        {
+          "name": "No Man's Land",
+          "count": 48,
+          "hero": "grand-canyon-c84900062a"
+        },
+        {
+          "name": "Mount Whitney",
+          "count": 2,
+          "hero": "sequoia-sierra-b6e47f710c"
         }
       ]
     },
@@ -3234,7 +3244,8 @@
       "model": "",
       "sourceFile": "IMG_2780.jpg",
       "coords": "38.37° N, 110.92° W",
-      "noMansLand": true
+      "noMansLand": true,
+      "caption": "Factory Butte"
     },
     {
       "id": "capitol-reef-9f0f517a92",
@@ -3252,7 +3263,8 @@
       "model": "",
       "sourceFile": "IMG_2715.JPG",
       "coords": "38.39° N, 110.84° W",
-      "noMansLand": true
+      "noMansLand": true,
+      "caption": "Capitol Reef"
     },
     {
       "id": "capitol-reef-b14b82696c",
@@ -6063,7 +6075,7 @@
     {
       "id": "sequoia-sierra-b6e47f710c",
       "continent": "North America",
-      "destination": "Sequoia & Sierra",
+      "destination": "Mount Whitney",
       "src": "assets/photos/sequoia-sierra-b6e47f710c.webp",
       "thumb": "assets/thumbs/sequoia-sierra-b6e47f710c.webp",
       "width": 1350,
@@ -6081,7 +6093,7 @@
     {
       "id": "sequoia-sierra-be53081c36",
       "continent": "North America",
-      "destination": "Sequoia & Sierra",
+      "destination": "Mount Whitney",
       "src": "assets/photos/sequoia-sierra-be53081c36.webp",
       "thumb": "assets/thumbs/sequoia-sierra-be53081c36.webp",
       "width": 1350,
@@ -10511,7 +10523,129 @@
       "coords": "",
       "noMansLand": false,
       "caption": "A quiet neighborhood street"
+    },
+    {
+      "id": "white-sands-upload-img-5295",
+      "continent": "North America",
+      "destination": "White Sands",
+      "src": "assets/photos/white-sands-img-5295.heic",
+      "thumb": "assets/photos/white-sands-img-5295.heic",
+      "width": 4032,
+      "height": 3024,
+      "ratio": 1.333,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "IMG_5295.HEIC",
+      "coords": "",
+      "noMansLand": false,
+      "caption": ""
+    },
+    {
+      "id": "white-sands-upload-img-5296",
+      "continent": "North America",
+      "destination": "White Sands",
+      "src": "assets/photos/white-sands-img-5296.heic",
+      "thumb": "assets/photos/white-sands-img-5296.heic",
+      "width": 4032,
+      "height": 3024,
+      "ratio": 1.333,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "IMG_5296.HEIC",
+      "coords": "",
+      "noMansLand": false,
+      "caption": ""
+    },
+    {
+      "id": "white-sands-upload-img-5318",
+      "continent": "North America",
+      "destination": "White Sands",
+      "src": "assets/photos/white-sands-img-5318.heic",
+      "thumb": "assets/photos/white-sands-img-5318.heic",
+      "width": 4032,
+      "height": 3024,
+      "ratio": 1.333,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "IMG_5318.HEIC",
+      "coords": "",
+      "noMansLand": false,
+      "caption": ""
+    },
+    {
+      "id": "white-sands-upload-img-5401",
+      "continent": "North America",
+      "destination": "White Sands",
+      "src": "assets/photos/white-sands-img-5401.heic",
+      "thumb": "assets/photos/white-sands-img-5401.heic",
+      "width": 4032,
+      "height": 3024,
+      "ratio": 1.333,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "IMG_5401.HEIC",
+      "coords": "",
+      "noMansLand": false,
+      "caption": ""
+    },
+    {
+      "id": "white-sands-upload-img-5438",
+      "continent": "North America",
+      "destination": "White Sands",
+      "src": "assets/photos/white-sands-img-5438.heic",
+      "thumb": "assets/photos/white-sands-img-5438.heic",
+      "width": 4032,
+      "height": 3024,
+      "ratio": 1.333,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "IMG_5438.HEIC",
+      "coords": "",
+      "noMansLand": false,
+      "caption": ""
+    },
+    {
+      "id": "white-sands-upload-img-5753",
+      "continent": "North America",
+      "destination": "White Sands",
+      "src": "assets/photos/white-sands-img-5753.jpg",
+      "thumb": "assets/thumbs/white-sands-5753.webp",
+      "width": 3024,
+      "height": 4032,
+      "ratio": 0.75,
+      "orientation": "portrait",
+      "date": "2022.08.29",
+      "year": "2022",
+      "camera": "Apple iPhone 13 Pro",
+      "model": "Apple iPhone 13 Pro",
+      "sourceFile": "IMG_5753.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "White Sands dunes at sunset"
     }
   ],
-  "noMansLandCount": 48
+  "noMansLandCount": 48,
+  "homeHeroIds": [
+    "mojave-421a7ff9ed",
+    "yellowstone-f23475ffdf",
+    "grand-teton-b6845873fe",
+    "grand-canyon-c84900062a",
+    "grand-canyon-c21397c8d2",
+    "new-mexico-647be90580"
+  ]
 }
