@@ -43,13 +43,20 @@ async function init() {
 
 /* ================= HERO ================= */
 function pickHeroFrames() {
-  const preferred = ["Grand Teton", "Yosemite", "Yellowstone", "Long Dong Silver", "Death Valley", "White Sands"];
+  const preferred = ["Grand Teton", "No Man's Land", "Yosemite", "Yellowstone", "Death Valley", "White Sands"];
   const featuredByDestination = new Map(
     state.data.continents.flatMap((continent) => continent.destinations.map((destination) => [destination.name, destination.hero]))
   );
   const chosen = [];
   const used = new Set();
   for (const d of preferred) {
+    if (d === "No Man's Land") {
+      const cover = state.data.continents.flatMap((continent) => continent.destinations)
+        .find((destination) => destination.name === d);
+      const candidate = cover && state.photoById[cover.hero];
+      if (candidate && !used.has(candidate.id)) { chosen.push(candidate); used.add(candidate.id); }
+      continue;
+    }
     const featured = state.photoById[featuredByDestination.get(d)];
     const candidate = featured && featured.destination === d
       ? featured
@@ -91,7 +98,7 @@ function buildHero() {
 function updateHeroMeta(i) {
   const p = state.heroSlides[i];
   if (!p) return;
-  qs("#heroCaption").textContent = p.caption ? `${p.caption} · ${p.destination}` : `${p.destination} · ${p.continent}`;
+  qs("#heroCaption").textContent = p.caption || `${p.destination} · ${p.continent}`;
   qs("#heroCounter").textContent = `${String(i + 1).padStart(2, "0")} / ${String(state.heroSlides.length).padStart(2, "0")}`;
 }
 
@@ -120,7 +127,9 @@ function hydrateAtlas() {
 
 function hydrateNmlBanner() {
   const nml = state.data.photos.filter((p) => p.noMansLand && p.ratio >= 1.2);
-  const pick = state.photoById["capitol-reef-9d927b67ee"] || nml.find((p) => p.destination === "Long Dong Silver") || nml[0];
+  const nmlCover = state.data.continents.flatMap((continent) => continent.destinations)
+    .find((destination) => destination.name === "No Man's Land");
+  const pick = (nmlCover && state.photoById[nmlCover.hero]) || nml[0];
   if (pick) qs("#nmlBannerImg").style.backgroundImage = `url("${pick.src}")`;
 }
 
@@ -160,7 +169,7 @@ function arriveWithCurtain(name, mode) {
 
   let hero = null;
   if (mode === "nml") {
-    hero = state.data.photos.find((p) => p.noMansLand && p.destination === "Long Dong Silver" && p.ratio >= 1.2) ||
+    hero = state.data.photos.find((p) => p.noMansLand && p.destination === "No Man's Land" && p.ratio >= 1.2) ||
            state.data.photos.find((p) => p.noMansLand);
   } else {
     const cont = state.data.continents.find((c) => c.name === name);
@@ -251,7 +260,7 @@ function openAlbum(title, photos, isNml, returnTo) {
   const landscapes = photos.filter((p) => p.ratio >= 1.2);
   const configuredHero = state.data.continents
     .flatMap((continent) => continent.destinations)
-    .find((destination) => photos.some((p) => p.id === destination.hero));
+    .find((destination) => destination.name === title);
   const hero = configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]);
 
   qs("#albumTitle").textContent = title;
@@ -270,7 +279,7 @@ function openAlbum(title, photos, isNml, returnTo) {
   const pool = photos.slice();
 
   // 1. Multiple iconic wide landscapes near the top (up to 2 full-width uncropped plates)
-  const iconic = [hero, ...pool.filter((p) => p.id !== hero?.id && p.ratio >= 1.25).slice(0, 1)].filter(Boolean);
+  const iconic = [hero].filter(Boolean);
   iconic.forEach((p, idx) => {
     ordered.push(p);
     const fig = document.createElement("figure");
