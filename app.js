@@ -44,13 +44,23 @@ async function init() {
 /* ================= HERO ================= */
 function pickHeroFrames() {
   const preferred = ["Grand Teton", "Yosemite", "Yellowstone", "Long Dong Silver", "Death Valley", "White Sands"];
+  const featuredByDestination = new Map(
+    state.data.continents.flatMap((continent) => continent.destinations.map((destination) => [destination.name, destination.hero]))
+  );
   const chosen = [];
   const used = new Set();
   for (const d of preferred) {
-    const cands = state.data.photos.filter((p) => p.destination === d && p.ratio >= 1.25 && !used.has(p.id));
-    if (cands.length) { chosen.push(cands[0]); used.add(cands[0].id); }
+    const featured = state.photoById[featuredByDestination.get(d)];
+    const candidate = featured && featured.destination === d
+      ? featured
+      : state.data.photos.find((p) => p.destination === d && p.ratio >= 1.25 && !used.has(p.id));
+    if (candidate && !used.has(candidate.id)) { chosen.push(candidate); used.add(candidate.id); }
   }
   return chosen;
+}
+
+function photoTitle(p) {
+  return p.caption || p.destination;
 }
 
 function buildHero() {
@@ -60,7 +70,7 @@ function buildHero() {
   state.heroSlides.forEach((p, idx) => {
     const img = document.createElement("img");
     img.src = p.src;
-    img.alt = p.destination;
+    img.alt = photoTitle(p);
     img.className = "hero-slide" + (idx === 0 ? " active" : "");
     stage.appendChild(img);
   });
@@ -75,13 +85,13 @@ function buildHero() {
     void next.offsetWidth;
     next.classList.add("active");
     updateHeroMeta(state.heroIndex);
-  }, 8000);
+  }, 12000);
 }
 
 function updateHeroMeta(i) {
   const p = state.heroSlides[i];
   if (!p) return;
-  qs("#heroCaption").textContent = `${p.destination} · ${p.continent}`;
+  qs("#heroCaption").textContent = p.caption ? `${p.caption} · ${p.destination}` : `${p.destination} · ${p.continent}`;
   qs("#heroCounter").textContent = `${String(i + 1).padStart(2, "0")} / ${String(state.heroSlides.length).padStart(2, "0")}`;
 }
 
@@ -110,7 +120,7 @@ function hydrateAtlas() {
 
 function hydrateNmlBanner() {
   const nml = state.data.photos.filter((p) => p.noMansLand && p.ratio >= 1.2);
-  const pick = nml.find((p) => p.destination === "Long Dong Silver") || nml[0];
+  const pick = state.photoById["capitol-reef-9d927b67ee"] || nml.find((p) => p.destination === "Long Dong Silver") || nml[0];
   if (pick) qs("#nmlBannerImg").style.backgroundImage = `url("${pick.src}")`;
 }
 
@@ -239,7 +249,10 @@ function openAlbum(title, photos, isNml, returnTo) {
 
   // Pick widest iconic landscape for the album hero
   const landscapes = photos.filter((p) => p.ratio >= 1.2);
-  const hero = landscapes[0] || photos[0];
+  const configuredHero = state.data.continents
+    .flatMap((continent) => continent.destinations)
+    .find((destination) => photos.some((p) => p.id === destination.hero));
+  const hero = configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]);
 
   qs("#albumTitle").textContent = title;
   qs("#albumEyebrow").textContent = isNml ? "Remote Coordinates · Wild Earth" : `${photos.length} Photographs`;
@@ -257,15 +270,15 @@ function openAlbum(title, photos, isNml, returnTo) {
   const pool = photos.slice();
 
   // 1. Multiple iconic wide landscapes near the top (up to 2 full-width uncropped plates)
-  const iconic = pool.filter((p) => p.ratio >= 1.25).slice(0, 2);
+  const iconic = [hero, ...pool.filter((p) => p.id !== hero?.id && p.ratio >= 1.25).slice(0, 1)].filter(Boolean);
   iconic.forEach((p, idx) => {
     ordered.push(p);
     const fig = document.createElement("figure");
-    fig.className = "blog-iconic reveal";
+    fig.className = `blog-iconic reveal${p.id === hero.id && p.ratio < 1.2 ? " featured-portrait" : ""}`;
     fig.innerHTML = `
-      <img src="${p.src}" alt="${p.destination}" loading="${idx === 0 ? "eager" : "lazy"}" />
+      <img src="${p.src}" alt="${photoTitle(p)}" loading="${idx === 0 ? "eager" : "lazy"}" />
       <figcaption class="blog-cap">
-        <span class="blog-cap-loc">${p.destination}</span>
+        <span class="blog-cap-loc">${photoTitle(p)}</span>
         ${capMeta(p, isNml)}
       </figcaption>
     `;
@@ -294,9 +307,9 @@ function openAlbum(title, photos, isNml, returnTo) {
       [a, b].forEach((p) => {
         const fig = document.createElement("figure");
         fig.innerHTML = `
-          <img src="${p.src}" alt="${p.destination}" loading="lazy" />
+          <img src="${p.src}" alt="${photoTitle(p)}" loading="lazy" />
           <figcaption class="blog-cap">
-            <span class="blog-cap-loc">${p.destination}</span>
+            <span class="blog-cap-loc">${photoTitle(p)}</span>
             ${capMeta(p, isNml)}
           </figcaption>
         `;
@@ -311,15 +324,15 @@ function openAlbum(title, photos, isNml, returnTo) {
       row.className = `blog-split${flip ? " reverse" : ""} reveal`;
       row.innerHTML = `
         <div class="split-photo">
-          <img src="${p.src}" alt="${p.destination}" loading="lazy" />
+          <img src="${p.src}" alt="${photoTitle(p)}" loading="lazy" />
           <figcaption class="blog-cap">
-            <span class="blog-cap-loc">${p.destination}</span>
+            <span class="blog-cap-loc">${photoTitle(p)}</span>
             ${capMeta(p, isNml)}
           </figcaption>
         </div>
         <div class="split-prose">
           <p class="eyebrow">${isNml ? "Field Coordinate" : p.continent}</p>
-          <h3>${p.destination}</h3>
+          <h3>${photoTitle(p)}</h3>
           <div class="split-rule"></div>
           <p class="verse">“${p.poem || snippetAt(si)}”</p>
         </div>
@@ -371,7 +384,7 @@ function showLightboxFrame() {
   const img = qs("#lbImg");
   img.src = p.src;
   img.style.transform = `rotate(${state.rotationDeg}deg)`;
-  qs("#lbDest").textContent = `${p.destination} · ${p.continent}`;
+  qs("#lbDest").textContent = p.caption ? `${p.caption} · ${p.destination}` : `${p.destination} · ${p.continent}`;
   qs("#lbCoords").textContent = p.coords || "";
   qs("#lbSpecs").textContent = p.camera || "";
   qs("#lbDate").textContent = p.date || "";

@@ -83,8 +83,8 @@ img { display: block; max-width: 100%; height: auto; }
 .hero { position: relative; width: 100%; height: 100vh; min-height: 600px; overflow: hidden; background: var(--bg-deep); }
 .hero-stage { position: absolute; inset: 0; }
 .hero-slide {
-  position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover;
-  opacity: 0; transform: scale(1.01); transition: opacity 2.4s ease-in-out;
+  position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover;
+  opacity: 0; transform: scale(1.01); transition: opacity 2.4s ease-in-out, transform 2.4s ease-out;
   filter: brightness(0.76) contrast(1.04) saturate(0.94);
 }
 .hero-slide.active { opacity: 1; animation: slowDrift 10s ease-out forwards; }
@@ -178,7 +178,7 @@ img { display: block; max-width: 100%; height: auto; }
 .cont-card:hover img { transform: scale(1.05); filter: brightness(0.9); }
 
 /* ================= NO MAN'S LAND BANNER ================= */
-.nml-banner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; border: 1px solid var(--line); background: var(--bg-card); overflow: hidden; }
+.nml-banner { width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; border: 1px solid var(--line); background: var(--bg-card); overflow: hidden; }
 .nml-banner-media { min-height: 360px; background-size: cover; background-position: center; filter: brightness(0.84); }
 .nml-banner-copy { padding: clamp(32px, 5vw, 60px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }
 .nml-banner-copy .section-copy { margin-top: 8px; margin-bottom: 20px; }
@@ -249,6 +249,13 @@ img { display: block; max-width: 100%; height: auto; }
   height: auto; /* NEVER cropped! */
   border: 1px solid var(--line);
   cursor: pointer;
+}
+.blog-iconic.featured-portrait img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(82vh, 850px);
+  object-fit: contain;
+  margin-inline: auto;
 }
 .blog-cap {
   margin-top: 12px;
