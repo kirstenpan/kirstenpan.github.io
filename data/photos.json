@@ -34,7 +34,7 @@
         {
           "name": "Capitol Reef",
           "count": 3,
-          "hero": "capitol-reef-b14b82696c"
+          "hero": "archive2-capitol-68d70"
         },
         {
           "name": "Cherry Springs",
@@ -88,7 +88,7 @@
         },
         {
           "name": "Long Dong Silver",
-          "count": 2,
+          "count": 11,
           "hero": "grand-canyon-c84900062a"
         },
         {
@@ -103,7 +103,7 @@
         },
         {
           "name": "Mars Desert Research Station & Factory Butte",
-          "count": 13,
+          "count": 4,
           "hero": "grand-canyon-1f3e7dc386"
         },
         {
@@ -3225,7 +3225,7 @@
     {
       "id": "capitol-reef-00bc0d4e4f",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-00bc0d4e4f.webp",
       "thumb": "assets/thumbs/capitol-reef-00bc0d4e4f.webp",
       "width": 1350,
@@ -3263,7 +3263,7 @@
     {
       "id": "capitol-reef-9f0f517a92",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-9f0f517a92.webp",
       "thumb": "assets/thumbs/capitol-reef-9f0f517a92.webp",
       "width": 1350,
@@ -3303,7 +3303,7 @@
     {
       "id": "capitol-reef-c82998bd41",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-c82998bd41.webp",
       "thumb": "assets/thumbs/capitol-reef-c82998bd41.webp",
       "width": 1800,
@@ -3322,7 +3322,7 @@
     {
       "id": "capitol-reef-f2fca80f7a",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-f2fca80f7a.webp",
       "thumb": "assets/thumbs/capitol-reef-f2fca80f7a.webp",
       "width": 1350,
@@ -3341,7 +3341,7 @@
     {
       "id": "capitol-reef-f5fcae4d16",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-f5fcae4d16.webp",
       "thumb": "assets/thumbs/capitol-reef-f5fcae4d16.webp",
       "width": 1012,
@@ -3988,7 +3988,7 @@
     {
       "id": "grand-canyon-c21397c8d2",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/grand-canyon-c21397c8d2.webp",
       "thumb": "assets/thumbs/grand-canyon-c21397c8d2.webp",
       "width": 1800,
@@ -7529,7 +7529,7 @@
     {
       "id": "capitol-reef-d6da8c0c50",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-d6da8c0c50.webp",
       "thumb": "assets/thumbs/capitol-reef-d6da8c0c50.webp",
       "width": 5712,
@@ -8301,7 +8301,7 @@
     {
       "id": "capitol-reef-56d23cb109",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-56d23cb109.webp",
       "thumb": "assets/thumbs/capitol-reef-56d23cb109.webp",
       "width": 4284,
@@ -8716,7 +8716,7 @@
     {
       "id": "capitol-reef-236b88f7f7",
       "continent": "North America",
-      "destination": "Mars Desert Research Station & Factory Butte",
+      "destination": "Long Dong Silver",
       "src": "assets/photos/capitol-reef-236b88f7f7.webp",
       "thumb": "assets/thumbs/capitol-reef-236b88f7f7.webp",
       "width": 5712,
