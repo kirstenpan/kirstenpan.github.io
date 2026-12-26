@@ -88,7 +88,7 @@ img { display: block; max-width: 100%; height: auto; }
   filter: brightness(0.76) contrast(1.04) saturate(0.94);
 }
 .hero-slide.active { opacity: 1; animation: heroSlowZoom 10s linear forwards; }
-@keyframes heroSlowZoom { from { transform: scale(1); } to { transform: scale(1.035); } }
+@keyframes heroSlowZoom { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .hero-slide.active { animation: none; transform: scale(1.02); } }
 .hero-vignette {
   position: absolute; inset: 0; pointer-events: none;
@@ -239,18 +239,6 @@ img { display: block; max-width: 100%; height: auto; }
   flex-direction: column;
   gap: clamp(52px, 7.5vw, 96px);
 }
-
-.area51-jump {
-  width: 100%; display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 22px;
-  padding: 14px; text-align: left; color: var(--ink-ivory); background: rgba(18, 27, 20, 0.72);
-  border: 1px solid var(--line); transition: border-color 0.3s ease, transform 0.3s ease;
-}
-.area51-jump:hover { border-color: var(--accent-brass); transform: translateY(-2px); }
-.area51-jump img { width: 180px; height: 112px; object-fit: cover; }
-.area51-jump-copy { display: flex; flex-direction: column; gap: 8px; }
-.area51-jump-copy strong { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; }
-.area51-jump-copy > span:last-child { color: var(--ink-soft); font-size: 12px; }
-.area51-jump-arrow { color: var(--accent-brass); font-size: 26px; padding: 0 12px; }
 
 /* Iconic full-width uncropped plates (multiple allowed!) */
 .blog-iconic {
@@ -421,8 +409,6 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media (max-width: 720px) {
   .nml-banner, .about-grid, .blog-split, .blog-split.reverse, .blog-pair { grid-template-columns: 1fr; }
-  .area51-jump { grid-template-columns: 96px 1fr auto; gap: 14px; }
-  .area51-jump img { width: 96px; height: 84px; }
   .blog-split.reverse .split-photo, .blog-split.reverse .split-prose { order: initial; text-align: left; align-items: flex-start; }
   .lb-caption { flex-direction: column; align-items: flex-start; }
   .lb-specs, .lb-date { text-align: left; }

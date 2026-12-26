@@ -10,8 +10,7 @@ const state = {
   heroSlides: [],
   heroIndex: 0,
   activeContinent: null,
-  returnTarget: "home", // "home" | "continent" | "parentAlbum"
-  parentAlbum: null,
+  returnTarget: "home", // "home" | "continent"
   lightboxList: [],
   lightboxIndex: 0,
   rotationDeg: 0
@@ -47,10 +46,10 @@ function pickHeroFrames() {
   const preferredIds = [
     "grand-teton-9d7a4fae88",       // Jackson Lake and the Teton Range
     "grand-canyon-c84900062a",      // User-selected No Man's Land cover
-    "acadia-national-park-fc6b13bbdf", // Rugged Atlantic coast
+    "capitol-reef-236b88f7f7", // Red rock formations
     "yellowstone-523525610d",       // Yellowstone lakeshore
     "death-valley-6f20164cf2",      // Death Valley basin
-    "north-america-d47b867db4"      // Area 51 high desert basin
+    "grand-teton-4b10c73c0b"        // Snake River through the Tetons
   ];
   return preferredIds.map((id) => state.photoById[id]).filter(Boolean);
 }
@@ -299,36 +298,6 @@ function openAlbum(title, photos, isNml, returnTo) {
     }
   });
 
-  if (title === "No Man's Land") {
-    const area51Photos = state.data.photos.filter((p) => p.continent === "North America" && p.destination === "Area 51");
-    const area51 = state.data.continents.flatMap((continent) => continent.destinations)
-      .find((destination) => destination.name === "Area 51");
-    const area51Cover = area51 && state.photoById[area51.hero];
-    if (area51Photos.length && area51Cover) {
-      const link = document.createElement("button");
-      link.className = "area51-jump";
-      link.type = "button";
-      link.innerHTML = `
-        <img src="${area51Cover.thumb}" alt="" loading="lazy" />
-        <span class="area51-jump-copy">
-          <span class="eyebrow">North America · ${area51Photos.length} photographs</span>
-          <strong>Explore Area 51</strong>
-          <span>Rachel, Nevada · Extraterrestrial Highway</span>
-        </span>
-        <span class="area51-jump-arrow" aria-hidden="true">→</span>
-      `;
-      link.addEventListener("click", () => {
-        state.parentAlbum = {
-          title: "No Man's Land",
-          photos: state.data.photos.filter((p) => p.noMansLand),
-          isNml: true,
-          returnTo: state.returnTarget
-        };
-        openAlbum("Area 51", area51Photos, false, "parentAlbum");
-      });
-      article.appendChild(link);
-    }
-  }
 
   // 2. Alternate uncropped editorial photo + side prose rows and uncropped 2-up gallery pairs
   let i = 0, si = 0, flip = false;
@@ -384,12 +353,6 @@ function openAlbum(title, photos, isNml, returnTo) {
 }
 
 function goBackFromAlbum() {
-  if (state.returnTarget === "parentAlbum" && state.parentAlbum) {
-    const parent = state.parentAlbum;
-    state.parentAlbum = null;
-    openAlbum(parent.title, parent.photos, parent.isNml, parent.returnTo);
-    return;
-  }
   if (state.returnTarget === "continent" && state.activeContinent) {
     showView("#viewContinent");
   } else {
