@@ -39,6 +39,8 @@ async function init() {
   const stats = `${state.data.totalPhotos} photographs · 20+ national parks · 50+ destinations`;
   qs("#archiveStats").textContent = stats;
   qs("#aboutStats").textContent = stats;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  restoreRouteFromHash();
 }
 
 /* ================= HERO ================= */
@@ -145,7 +147,12 @@ function hydrateAbout() {
 }
 
 /* ================= VIEW SWITCHER ================= */
-function showView(id) {
+function writeRoute(route) {
+  if (!route) return;
+  history.replaceState(null, "", `#${route}`);
+}
+
+function showView(id, route = null) {
   ["#viewHome", "#viewContinent", "#viewAlbum", "#viewAbout"].forEach((s) => {
     const el = qs(s);
     el.classList.toggle("view-active", s === id);
@@ -154,6 +161,44 @@ function showView(id) {
   qs("#slimBar").classList.remove("visible");
   qs("#siteHeader").classList.remove("hidden-for-slim");
   window.scrollTo({ top: 0, behavior: "instant" });
+  if (!route) {
+    if (id === "#viewHome") route = "home";
+    else if (id === "#viewAbout") route = "about";
+    else if (id === "#viewContinent" && state.activeContinent) route = `continent/${encodeURIComponent(state.activeContinent.name)}`;
+  }
+  writeRoute(route);
+}
+
+function restoreRouteFromHash() {
+  const raw = location.hash.slice(1);
+  if (!raw || raw === "home") return;
+  const [path, query = ""] = raw.split("?");
+  const params = new URLSearchParams(query);
+  const [kind, ...nameParts] = path.split("/");
+  const name = decodeURIComponent(nameParts.join("/"));
+  if (kind === "about") {
+    showView("#viewAbout", raw);
+    return;
+  }
+  if (kind === "continent") {
+    openContinentIndex(name);
+    return;
+  }
+  if (kind !== "album" || !name) {
+    showView("#viewHome", "home");
+    return;
+  }
+  const returnTo = params.get("from") === "continent" ? "continent" : "home";
+  const continentName = params.get("continent");
+  state.activeContinent = state.data.continents.find((c) => c.name === continentName) || null;
+  let photos;
+  if (name === "No Man's Land") photos = state.data.photos.filter((p) => p.noMansLand);
+  else if (name === "National Parks") photos = state.data.photos.filter((p) => p.nationalParks);
+  else if (name === "Arctic · North Pole") photos = state.data.photos.filter((p) => p.continent === "Arctic");
+  else photos = state.data.photos.filter((p) => p.destination === name && (!continentName || p.continent === continentName));
+  openAlbum(name, photos, name === "No Man's Land" || name === "National Parks", returnTo, raw);
+  const park = params.get("park");
+  if (park) requestAnimationFrame(() => document.getElementById(`park-${parkSlug(park)}`)?.scrollIntoView({ behavior: "instant", block: "start" }));
 }
 
 /* ================= AMAN-STYLE ARRIVAL TRANSITION ================= */
@@ -214,7 +259,7 @@ function openContinentIndex(name) {
     const card = document.createElement("button");
     card.className = "album-card reveal";
     card.innerHTML = `
-      <div class="album-card-media${d.name === "Arctic Lapland" ? " full-frame" : ""}">
+      <div class="album-card-media">
         <img src="${dHero ? dHero.thumb : ""}" alt="${d.name}" loading="lazy" />
       </div>
       <div class="album-card-body">
@@ -233,7 +278,7 @@ function openContinentIndex(name) {
     grid.appendChild(card);
   }
 
-  showView("#viewContinent");
+  showView("#viewContinent", `continent/${encodeURIComponent(name)}`);
   observeReveals();
 }
 
@@ -251,13 +296,19 @@ function capMeta(p, isNml) {
   return `<span class="blog-cap-meta${isNml ? " coords" : ""}">${bits.join(" · ") || "Wilderness"}</span>`;
 }
 
-function buildNationalParksIndex() {
+function parkSlug(name) {
+  return name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function buildNationalParksIndex(photos) {
   const names = state.data.nationalParkNames || [];
-  const collectionCount = state.data.photos.filter((p) => p.nationalParks).length;
-  const section = document.createElement("section");
-  section.className = "national-park-index reveal in";
-  section.setAttribute("aria-label", "National parks visited");
-  section.innerHTML = `
+  const collectionCount = photos.length;
+  const root = document.createElement("div");
+  root.className = "national-parks-page";
+  const directory = document.createElement("section");
+  directory.className = "national-park-index reveal in";
+  directory.setAttribute("aria-label", "National parks visited");
+  directory.innerHTML = `
     <div class="national-park-index-head">
       <p class="eyebrow">A Personal Atlas</p>
       <h2 class="national-park-index-title">The parks I’ve visited</h2>
@@ -265,20 +316,77 @@ function buildNationalParksIndex() {
     </div>
     <ul class="national-park-list"></ul>
   `;
-  const list = section.querySelector(".national-park-list");
+  const list = directory.querySelector(".national-park-list");
   names.forEach((name, index) => {
-    const count = state.data.photos.filter((p) => p.nationalPark === name).length;
+    const count = photos.filter((p) => p.nationalPark === name).length;
     const item = document.createElement("li");
     item.className = `national-park-item${count ? " has-photos" : " no-photos"}`;
-    item.innerHTML = `<span class="national-park-number">${String(index + 1).padStart(2, "0")}</span><span class="national-park-name"></span><span class="national-park-meta"></span>`;
-    item.querySelector(".national-park-name").textContent = name;
-    item.querySelector(".national-park-meta").textContent = count ? `${count} ${count === 1 ? "photo" : "photos"}` : "No photos in this archive yet";
+    const link = document.createElement("a");
+    link.className = "national-park-link";
+    link.href = `#album/National%20Parks?from=home&park=${encodeURIComponent(name)}`;
+    link.innerHTML = `<span class="national-park-number">${String(index + 1).padStart(2, "0")}</span><span class="national-park-name"></span><span class="national-park-meta"></span>`;
+    link.querySelector(".national-park-name").textContent = name;
+    link.querySelector(".national-park-meta").textContent = count ? `${count} ${count === 1 ? "photo" : "photos"}` : "No photos in this archive yet";
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      history.replaceState(null, "", `#album/National%20Parks?from=home&park=${encodeURIComponent(name)}`);
+      document.getElementById(`park-${parkSlug(name)}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    item.appendChild(link);
     list.appendChild(item);
   });
-  return section;
+  root.appendChild(directory);
+
+  names.forEach((name) => {
+    const group = photos.filter((photo) => photo.nationalPark === name).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.sourceFile || "").localeCompare(b.sourceFile || ""));
+    const section = document.createElement("section");
+    section.className = "national-park-group";
+    section.id = `park-${parkSlug(name)}`;
+    const header = document.createElement("header");
+    header.className = "national-park-group-head";
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+    const count = document.createElement("span");
+    count.className = "national-park-group-count";
+    count.textContent = `${group.length} ${group.length === 1 ? "photograph" : "photographs"}`;
+    header.append(heading, count);
+    section.appendChild(header);
+    if (!group.length) {
+      const empty = document.createElement("p");
+      empty.className = "national-park-empty";
+      empty.textContent = "No photos for this park are in the archive yet.";
+      section.appendChild(empty);
+    } else {
+      const grid = document.createElement("div");
+      grid.className = "national-park-photo-grid";
+      group.forEach((photo, photoIndex) => {
+        const figure = document.createElement("figure");
+        figure.className = "national-park-photo";
+        const image = document.createElement("img");
+        image.src = photo.src;
+        image.alt = photoTitle(photo);
+        image.loading = photoIndex < 2 ? "eager" : "lazy";
+        image.decoding = "async";
+        image.addEventListener("click", () => openLightbox(group, photoIndex));
+        const caption = document.createElement("figcaption");
+        const title = document.createElement("span");
+        title.className = "national-park-photo-title";
+        title.textContent = photo.caption || name;
+        const meta = document.createElement("span");
+        meta.className = "national-park-photo-meta";
+        meta.textContent = [photo.coords, photo.date].filter(Boolean).join(" · ");
+        caption.append(title, meta);
+        figure.append(image, caption);
+        grid.appendChild(figure);
+      });
+      section.appendChild(grid);
+    }
+    root.appendChild(section);
+  });
+  return root;
 }
 
-function openAlbum(title, photos, isNml, returnTo) {
+function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
   state.returnTarget = returnTo;
   const contMeta = (state.poems.continents && state.poems.continents[title]) ||
                    (state.activeContinent && state.poems.continents && state.poems.continents[state.activeContinent.name]) || {};
@@ -293,8 +401,6 @@ function openAlbum(title, photos, isNml, returnTo) {
     : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-f63534233a"]
     : null;
   const hero = specialHero || (configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]));
-  const albumHeroBg = qs("#albumHeroBg");
-  albumHeroBg.classList.toggle("full-frame", title === "Arctic Lapland" || title === "Arctic · North Pole");
 
   qs("#albumTitle").textContent = title;
   qs("#albumEyebrow").textContent = title === "No Man's Land" ? "Remote Coordinates · Wild Earth"
@@ -310,7 +416,15 @@ function openAlbum(title, photos, isNml, returnTo) {
 
   const article = qs("#blogArticle");
   article.innerHTML = "";
-  if (title === "National Parks") article.appendChild(buildNationalParksIndex());
+  if (title === "National Parks") {
+    article.appendChild(buildNationalParksIndex(photos));
+    const parkParams = new URLSearchParams();
+    parkParams.set("from", returnTo);
+    if (returnTo === "continent" && state.activeContinent) parkParams.set("continent", state.activeContinent.name);
+    showView("#viewAlbum", routeOverride || `album/${encodeURIComponent(title)}?${parkParams.toString()}`);
+    observeReveals();
+    return;
+  }
   const ordered = [];
   const pool = photos.slice();
 
@@ -390,15 +504,18 @@ function openAlbum(title, photos, isNml, returnTo) {
     si++;
   }
 
-  showView("#viewAlbum");
+  const albumParams = new URLSearchParams();
+  albumParams.set("from", returnTo);
+  if (returnTo === "continent" && state.activeContinent) albumParams.set("continent", state.activeContinent.name);
+  showView("#viewAlbum", routeOverride || `album/${encodeURIComponent(title)}?${albumParams.toString()}`);
   observeReveals();
 }
 
 function goBackFromAlbum() {
   if (state.returnTarget === "continent" && state.activeContinent) {
-    showView("#viewContinent");
+    showView("#viewContinent", `continent/${encodeURIComponent(state.activeContinent.name)}`);
   } else {
-    showView("#viewHome");
+    showView("#viewHome", "home");
     setTimeout(() => qs("#atlasSection").scrollIntoView({ behavior: "smooth" }), 120);
   }
 }

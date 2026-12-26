@@ -111,8 +111,8 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .hero-eyebrow { font-size: 10px; font-weight: 300; letter-spacing: 0.44em; text-transform: uppercase; color: var(--accent-brass); margin-bottom: 22px; }
 .hero-title {
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-style: normal;
-  font-size: clamp(3.3rem, 8.8vw, 7.8rem); font-weight: 300; letter-spacing: 0.012em; line-height: 0.98; color: var(--ink-ivory);
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(3.3rem, 8.8vw, 7.8rem); font-weight: 200; line-height: 0.98; color: var(--ink-ivory);
   text-shadow: 0 14px 48px rgba(0, 0, 0, 0.55);
 }
 .jump-word { display: inline-block; opacity: 0; transform: translateY(44px); animation: wordRise 1.2s var(--ease-aman) forwards; }
@@ -208,8 +208,6 @@ img { display: block; max-width: 100%; height: auto; }
 .album-card:hover { transform: translateY(-5px); border-color: var(--accent-brass-soft); }
 .album-card-media { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-deep); }
 .album-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-aman); }
-.album-card-media.full-frame img { object-fit: contain; }
-.album-card:hover .album-card-media.full-frame img { transform: none; }
 .album-card:hover .album-card-media img { transform: scale(1.05); }
 .album-card-body { padding: 18px 20px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .album-card-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--ink-ivory); }
@@ -224,7 +222,6 @@ img { display: block; max-width: 100%; height: auto; }
   position: absolute; inset: -3%; background-size: cover; background-position: center;
   filter: brightness(0.76);
 }
-.album-hero-bg.full-frame { inset: 0; background-size: contain; background-repeat: no-repeat; background-color: var(--bg-deep); filter: brightness(0.82); }
 .chapter-hero-vignette {
   position: absolute; inset: 0;
   background: linear-gradient(to bottom, rgba(7, 12, 9, 0.45) 0%, rgba(7, 12, 9, 0.14) 40%, rgba(11, 18, 13, 0.92) 100%);
@@ -251,19 +248,33 @@ img { display: block; max-width: 100%; height: auto; }
   gap: clamp(52px, 7.5vw, 96px);
 }
 
-/* National parks index */
+/* National parks index and grouped photographs */
+.national-parks-page { display: flex; flex-direction: column; gap: clamp(36px, 5vw, 64px); }
 .national-park-index { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(24, 36, 27, .86), rgba(11, 18, 13, .86)); }
 .national-park-index-head { text-align: center; margin-bottom: 28px; }
 .national-park-index-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; }
 .national-park-index-count { margin-top: 8px; color: var(--ink-sage); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
 .national-park-index-count span { color: var(--accent-brass); padding: 0 7px; }
 .national-park-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.national-park-item { min-height: 82px; display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: end; column-gap: 9px; padding: 12px 13px; border: 1px solid var(--line); background: rgba(7, 12, 9, .38); }
+.national-park-item { min-width: 0; border: 1px solid var(--line); background: rgba(7, 12, 9, .38); transition: border-color .25s ease, background .25s ease; }
+.national-park-item:hover { border-color: var(--accent-brass-soft); background: rgba(26, 39, 29, .58); }
+.national-park-link { min-height: 82px; display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: end; column-gap: 9px; padding: 12px 13px; color: inherit; text-decoration: none; }
 .national-park-number { grid-row: 1 / span 2; align-self: start; color: var(--accent-brass); font-size: 9px; letter-spacing: .12em; }
 .national-park-name { font-family: var(--serif); font-size: 1.08rem; line-height: 1.15; color: var(--ink-ivory); }
 .national-park-meta { margin-top: 7px; color: var(--ink-sage); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
 .national-park-item.no-photos .national-park-name { color: var(--ink-soft); }
 .national-park-item.no-photos .national-park-meta { color: rgba(141, 156, 138, .62); }
+.national-park-group { scroll-margin-top: 96px; padding-top: clamp(22px, 3vw, 36px); border-top: 1px solid var(--line); }
+.national-park-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 20px; }
+.national-park-group-head h3 { font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 300; }
+.national-park-group-count { color: var(--accent-brass); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+.national-park-empty { color: var(--ink-sage); font-family: var(--serif); font-size: 1.12rem; font-style: italic; }
+.national-park-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 22px); }
+.national-park-photo { min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.national-park-photo img { width: 100%; height: clamp(160px, 22vw, 270px); object-fit: contain; background: #080d09; border: 1px solid var(--line); cursor: zoom-in; }
+.national-park-photo figcaption { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.national-park-photo-title { font-family: var(--serif); font-size: 1.08rem; }
+.national-park-photo-meta { color: var(--ink-sage); font-size: 8px; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
 
 /* Iconic full-width uncropped plates (multiple allowed!) */
 .blog-iconic {
@@ -442,6 +453,8 @@ img { display: block; max-width: 100%; height: auto; }
   .hero-arrow { width: 56px; height: 82px; }
   .hero-arrow svg { width: 15px; height: 30px; }
   .national-park-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .national-park-item { min-height: 76px; padding: 10px; grid-template-columns: 20px minmax(0, 1fr); }
+  .national-park-link { min-height: 76px; padding: 10px; grid-template-columns: 20px minmax(0, 1fr); }
   .national-park-name { font-size: 1rem; }
+  .national-park-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .national-park-group-head { align-items: flex-start; flex-direction: column; gap: 5px; }
 }
