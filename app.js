@@ -121,6 +121,13 @@ function hydrateAtlas() {
   }
 }
 
+function scrollContinentCards(direction) {
+  const strip = qs("#continentStrip");
+  const card = strip.querySelector(".cont-card");
+  const distance = card ? card.getBoundingClientRect().width + 18 : Math.max(240, strip.clientWidth * 0.8);
+  strip.scrollBy({ left: direction * distance, behavior: "smooth" });
+}
+
 function hydrateNmlBanner() {
   const nml = state.data.photos.filter((p) => p.noMansLand && p.ratio >= 1.2);
   const pick = state.photoById["grand-canyon-c84900062a"] || nml[0];
@@ -140,8 +147,8 @@ function hydrateAbout() {
     p.textContent = t;
     body.appendChild(p);
   });
-  const scenic = state.data.photos.find((p) => p.destination === "Grand Teton" && p.ratio <= 0.9) ||
-                 state.data.photos.find((p) => p.destination === "Yosemite") ||
+  const scenic = state.photoById["grand-canyon-1f3e7dc386"] ||
+                 state.data.photos.find((p) => p.destination === "Grand Teton" && p.ratio <= 0.9) ||
                  state.data.photos[0];
   if (scenic) qs("#aboutPhoto").style.backgroundImage = `url("${scenic.src}")`;
 }
@@ -259,6 +266,7 @@ function openContinentIndex(name) {
     const configuredCover = state.photoById[d.hero];
     const wideCover = albumPhotos.find((p) => p.ratio >= 1.2);
     const dHero = d.name === "Arctic Lapland" ? state.photoById["arctic-lapland-f63534233a"]
+      : d.name === "Yosemite" ? state.photoById["yosemite-459af4d64b"]
       : configuredCover && configuredCover.ratio >= 1.2 ? configuredCover
       : wideCover || configuredCover;
     const card = document.createElement("button");
@@ -405,6 +413,7 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
   const specialHero = title === "No Man's Land" ? state.photoById["grand-canyon-c84900062a"]
     : title === "National Parks" ? state.photoById["grand-canyon-6eadadd9be"]
     : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-f63534233a"]
+    : title === "Yosemite" ? state.photoById["yosemite-459af4d64b"]
     : null;
   const hero = specialHero || (configuredPhoto && configuredPhoto.ratio >= 1.2
     ? configuredPhoto : (landscapes[0] || configuredPhoto || photos[0]));
@@ -598,6 +607,14 @@ function bindEvents() {
   const goAtlas = () => { showView("#viewHome"); setTimeout(() => qs("#atlasSection").scrollIntoView({ behavior: "smooth" }), 120); };
   qs("#navAtlas").addEventListener("click", goAtlas);
   qs("#enterAtlasBtn").addEventListener("click", goAtlas);
+  qs("#continentPrev").addEventListener("click", () => scrollContinentCards(-1));
+  qs("#continentNext").addEventListener("click", () => scrollContinentCards(1));
+  qs("#continentStrip").addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollContinentCards(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
   qs("#heroPrev").addEventListener("click", () => stepHero(-1));
   qs("#heroNext").addEventListener("click", () => stepHero(1));
   qs("#scrollCue").addEventListener("click", goAtlas);

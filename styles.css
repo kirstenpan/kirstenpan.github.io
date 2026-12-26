@@ -176,7 +176,14 @@ img { display: block; max-width: 100%; height: auto; }
 .dot-visited { background: var(--accent-brass); }
 .dot-wip { border: 1px solid rgba(236, 230, 216, 0.4); }
 
-.chapter-cards { max-width: 1180px; margin: 42px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.chapter-carousel { max-width: 1320px; margin: 42px auto 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
+.chapter-arrow { display: grid; place-items: center; width: 44px; height: 72px; padding: 0; color: rgba(255,255,255,.76); background: transparent; opacity: .82; transition: color .25s ease, opacity .25s ease; }
+.chapter-arrow:hover, .chapter-arrow:focus-visible { color: #fff; opacity: 1; outline: none; }
+.chapter-arrow svg { width: 16px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.chapter-cards { min-width: 0; display: flex; gap: 18px; overflow-x: auto; padding: 2px 2px 14px; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+.chapter-cards::-webkit-scrollbar { display: none; }
+.chapter-cards:focus-visible { outline: 1px solid rgba(255,255,255,.42); outline-offset: 4px; }
+.cont-card { flex: 0 0 clamp(255px, 27vw, 350px); scroll-snap-align: start; }
 .cont-card { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: var(--bg-moss); text-align: left; transition: transform 0.6s var(--ease-aman), border-color 0.4s ease; }
 .cont-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.76); transition: transform 1s var(--ease-aman), filter 0.6s ease; }
 .cont-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 12, 9, 0.88) 0%, rgba(7, 12, 9, 0.1) 58%, transparent 100%); }
@@ -191,6 +198,7 @@ img { display: block; max-width: 100%; height: auto; }
 .nml-banner-media { min-height: 360px; background-size: cover; background-position: center; filter: brightness(0.84); }
 .nml-banner-copy { padding: clamp(32px, 5vw, 60px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }
 .nml-banner-copy .section-copy { margin-top: 8px; margin-bottom: 20px; }
+.nml-story { max-width: 620px; margin: 16px 0 20px; color: var(--ink-soft); font-family: var(--serif); font-size: clamp(1.02rem, 1.45vw, 1.24rem); font-style: italic; font-weight: 300; line-height: 1.72; }
 
 /* ================= CONTINENT ALBUMS DIRECTORY ================= */
 .albums-grid {
@@ -398,7 +406,7 @@ img { display: block; max-width: 100%; height: auto; }
 .about-wrap { min-height: calc(100vh - 70px); padding: 120px clamp(20px, 6vw, 88px) 84px; }
 .about-back { position: static; margin-bottom: 42px; }
 .about-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 0.82fr 1.18fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.about-photo { aspect-ratio: 4 / 5; max-height: 520px; width: 100%; background-size: cover; background-position: center; border: 1px solid var(--line); filter: brightness(0.88); }
+.about-photo { aspect-ratio: 3 / 2; max-height: 520px; width: 100%; background-size: contain; background-repeat: no-repeat; background-position: center; background-color: var(--bg-deep); border: 1px solid var(--line); filter: brightness(0.9); }
 .about-title { font-family: var(--serif); font-style: italic; font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 300; line-height: 1; }
 .about-sub { margin-top: 12px; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent-brass); }
 .about-rule { width: 48px; height: 1px; background: var(--accent-brass-soft); margin: 26px 0; }
@@ -452,6 +460,12 @@ img { display: block; max-width: 100%; height: auto; }
   .hero-meta { display: none; }
   .hero-arrow { width: 56px; height: 82px; }
   .hero-arrow svg { width: 15px; height: 30px; }
+  .chapter-carousel { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 5px; margin-top: 30px; }
+  .chapter-arrow { width: 30px; height: 58px; }
+  .chapter-arrow svg { width: 12px; height: 24px; }
+  .chapter-cards { gap: 12px; }
+  .cont-card { flex-basis: min(76vw, 330px); }
+  .about-photo { aspect-ratio: 3 / 2; max-height: none; }
   .national-park-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .national-park-link { min-height: 76px; padding: 10px; grid-template-columns: 20px minmax(0, 1fr); }
   .national-park-name { font-size: 1rem; }
