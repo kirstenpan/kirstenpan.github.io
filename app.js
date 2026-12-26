@@ -36,8 +36,8 @@ async function init() {
   bindEvents();
   observeReveals();
 
-  const stats = `${state.data.totalPhotos} photographs · 20+ national parks · 50+ destinations`;
-  qs("#archiveStats").textContent = `${state.data.totalPhotos} photographs · 20+ national parks · 100+ destinations`;
+  const stats = `${state.data.totalPhotos} photographs · 20+ national parks · 100+ destinations`;
+  qs("#archiveStats").textContent = stats;
   qs("#aboutStats").textContent = stats;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   restoreRouteFromHash();
@@ -75,7 +75,7 @@ function buildHero() {
     stage.appendChild(img);
   });
   updateHeroMeta(0);
-  setInterval(() => stepHero(1), 10000);
+  setInterval(() => stepHero(1), 3000);
 }
 
 function stepHero(direction) {
