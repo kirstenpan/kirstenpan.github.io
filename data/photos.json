@@ -243,7 +243,7 @@
         {
           "name": "Arctic Lapland",
           "count": 19,
-          "hero": "arctic-lapland-9f3774907e"
+          "hero": "arctic-lapland-24f150ac0f"
         }
       ]
     },
@@ -260,7 +260,7 @@
         {
           "name": "Marrakech",
           "count": 27,
-          "hero": "marrakech-7ebeb6b6cf"
+          "hero": "marrakech-7b7adba4d0"
         }
       ]
     },
@@ -292,7 +292,7 @@
         {
           "name": "Wuhan",
           "count": 12,
-          "hero": "wuhan-eb389c9a62"
+          "hero": "wuhan-f88cab7dbd"
         }
       ]
     }
@@ -7234,7 +7234,8 @@
       "model": "",
       "sourceFile": "IMG_9221.JPG",
       "coords": "36.23° N, 116.77° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "caption": "Stop. Heat kills."
     },
     {
       "id": "north-america-fd4486515f",
@@ -9082,8 +9083,8 @@
       "id": "white-sands-327d877f7f",
       "continent": "North America",
       "destination": "White Sands",
-      "src": "assets/photos/white-sands-327d877f7f.heic",
-      "thumb": "assets/photos/white-sands-327d877f7f.heic",
+      "src": "assets/photos/white-sands-327d877f7f.jpg",
+      "thumb": "assets/thumbs/white-sands-327d877f7f.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -10528,8 +10529,8 @@
       "id": "white-sands-upload-img-5295",
       "continent": "North America",
       "destination": "White Sands",
-      "src": "assets/photos/white-sands-img-5295.heic",
-      "thumb": "assets/photos/white-sands-img-5295.heic",
+      "src": "assets/photos/white-sands-img-5295.jpg",
+      "thumb": "assets/thumbs/white-sands-img-5295.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -10547,8 +10548,8 @@
       "id": "white-sands-upload-img-5296",
       "continent": "North America",
       "destination": "White Sands",
-      "src": "assets/photos/white-sands-img-5296.heic",
-      "thumb": "assets/photos/white-sands-img-5296.heic",
+      "src": "assets/photos/white-sands-img-5296.jpg",
+      "thumb": "assets/thumbs/white-sands-img-5296.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -10566,8 +10567,8 @@
       "id": "white-sands-upload-img-5318",
       "continent": "North America",
       "destination": "White Sands",
-      "src": "assets/photos/white-sands-img-5318.heic",
-      "thumb": "assets/photos/white-sands-img-5318.heic",
+      "src": "assets/photos/white-sands-img-5318.jpg",
+      "thumb": "assets/thumbs/white-sands-img-5318.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -10585,8 +10586,8 @@
       "id": "white-sands-upload-img-5401",
       "continent": "North America",
       "destination": "White Sands",
-      "src": "assets/photos/white-sands-img-5401.heic",
-      "thumb": "assets/photos/white-sands-img-5401.heic",
+      "src": "assets/photos/white-sands-img-5401.jpg",
+      "thumb": "assets/thumbs/white-sands-img-5401.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -10604,8 +10605,8 @@
       "id": "white-sands-upload-img-5438",
       "continent": "North America",
       "destination": "White Sands",
-      "src": "assets/photos/white-sands-img-5438.heic",
-      "thumb": "assets/photos/white-sands-img-5438.heic",
+      "src": "assets/photos/white-sands-img-5438.jpg",
+      "thumb": "assets/thumbs/white-sands-img-5438.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -10643,8 +10644,8 @@
   "homeHeroIds": [
     "mojave-421a7ff9ed",
     "yellowstone-f23475ffdf",
-    "grand-teton-b6845873fe",
     "grand-canyon-c84900062a",
+    "grand-canyon-1f3e7dc386",
     "grand-canyon-c21397c8d2",
     "new-mexico-647be90580"
   ]

@@ -77,7 +77,9 @@ img { display: block; max-width: 100%; height: auto; }
 .top-slim-bar.visible { transform: translateY(0); }
 .slim-link { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-brass); }
 .slim-link:hover { color: var(--ink-ivory); }
-.slim-title { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-ivory); }
+.slim-center { display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; }
+.slim-title { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-ivory); white-space: nowrap; }
+.slim-brand { color: var(--ink-sage); font-size: 9px; letter-spacing: 0.12em; white-space: nowrap; }
 
 /* ================= HERO ================= */
 .hero { position: relative; width: 100%; height: 100vh; min-height: 600px; overflow: hidden; background: var(--bg-deep); }
@@ -88,6 +90,7 @@ img { display: block; max-width: 100%; height: auto; }
   filter: brightness(0.76) contrast(1.04) saturate(0.94);
 }
 .hero-slide.active { opacity: 1; animation: heroSlowZoom 10s linear forwards; }
+.hero-slide:first-child { object-position: center bottom; }
 @keyframes heroSlowZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .hero-slide.active { animation: none; transform: scale(1.02); } }
 .hero-vignette {
@@ -410,6 +413,7 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 720px) {
   .nml-banner, .about-grid, .blog-split, .blog-split.reverse, .blog-pair { grid-template-columns: 1fr; }
   .blog-split.reverse .split-photo, .blog-split.reverse .split-prose { order: initial; text-align: left; align-items: flex-start; }
+  .slim-brand { display: none; }
   .lb-caption { flex-direction: column; align-items: flex-start; }
   .lb-specs, .lb-date { text-align: left; }
   .hero-meta { display: none; }
