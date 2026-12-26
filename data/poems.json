@@ -2,7 +2,7 @@
   "_note": "Edit any chapter poem, destination verse, or About Me introduction here.",
   "about": {
     "title": "About Me",
-    "subtitle": "Kirsten Pan · Traveler, Observer, Quiet Collector of Light",
+    "subtitle": "Traveler · Observer · Quiet Collector of Light",
     "paragraphs": [
       "I’m Kirsten Pan, who is a data engineer in New York City by day, a painter by instinct, and a traveler drawn to the roads less traveled. My everyday life is built on structure and logic. Photography is how I step outside of that grid.",
       "After driving down a treacherous, dust road in the middle of nowhere, I turned off the engine and stepped out of the car. Instantly, the world went completely silent. No traffic, no wind in the trees, no birds, nothing but me and the bare earth beneath my feet.",
@@ -33,7 +33,7 @@
     },
     "No Man's Land": {
       "coords": "Remote Coordinates · Wild Earth",
-      "poem": "Places measured only in wind, latitude, and sky — where no road sign speaks and the silence arrives first."
+      "poem": "After miles of driving down a dangerous, dust-filled road into the middle of nowhere, you turn off the engine—and everything stops. No birds. No trees. No sound at all. Just you, the earth, and a sky overflowing with stars. With giant monoliths looming in the dark, it’s terrifying and breathtaking all at once, the kind of silence that makes you want to cry just to feel how small you are. Because out here, you don’t have to be anyone. You don’t have to play any role at all."
     }
   },
   "snippets": [

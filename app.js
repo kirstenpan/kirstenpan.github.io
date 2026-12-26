@@ -267,6 +267,8 @@ function openContinentIndex(name) {
     const wideCover = albumPhotos.find((p) => p.ratio >= 1.2);
     const dHero = d.name === "Arctic Lapland" ? state.photoById["arctic-lapland-f63534233a"]
       : d.name === "Yosemite" ? state.photoById["yosemite-459af4d64b"]
+      : d.name === "Chicago" ? state.photoById["chicago-cea97c15a7"]
+      : d.name === "Marrakech" ? state.photoById["marrakech-7ebeb6b6cf"]
       : configuredCover && configuredCover.ratio >= 1.2 ? configuredCover
       : wideCover || configuredCover;
     const card = document.createElement("button");
@@ -414,6 +416,8 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
     : title === "National Parks" ? state.photoById["grand-canyon-6eadadd9be"]
     : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-f63534233a"]
     : title === "Yosemite" ? state.photoById["yosemite-459af4d64b"]
+    : title === "Chicago" ? state.photoById["chicago-cea97c15a7"]
+    : title === "Marrakech" ? state.photoById["marrakech-7ebeb6b6cf"]
     : null;
   const hero = specialHero || (configuredPhoto && configuredPhoto.ratio >= 1.2
     ? configuredPhoto : (landscapes[0] || configuredPhoto || photos[0]));

@@ -407,7 +407,7 @@ img { display: block; max-width: 100%; height: auto; }
 .about-back { position: static; margin-bottom: 42px; }
 .about-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 0.82fr 1.18fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .about-photo { aspect-ratio: 3 / 2; max-height: 520px; width: 100%; background-size: contain; background-repeat: no-repeat; background-position: center; background-color: var(--bg-deep); border: 1px solid var(--line); filter: brightness(0.9); }
-.about-title { font-family: var(--serif); font-style: italic; font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 300; line-height: 1; }
+.about-title { font-family: var(--serif); font-style: italic; font-size: clamp(3.2rem, 7vw, 5.8rem); font-weight: 300; line-height: 1; }
 .about-sub { margin-top: 12px; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent-brass); }
 .about-rule { width: 48px; height: 1px; background: var(--accent-brass-soft); margin: 26px 0; }
 #aboutBody p { font-family: var(--serif); font-size: 1.25rem; font-weight: 300; line-height: 1.75; color: var(--ink-soft); margin-bottom: 18px; }

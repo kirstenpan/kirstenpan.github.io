@@ -1,5 +1,5 @@
 {
-  "totalPhotos": 599,
+  "totalPhotos": 598,
   "continents": [
     {
       "name": "North America",
@@ -44,7 +44,7 @@
         {
           "name": "Chicago",
           "count": 22,
-          "hero": "chicago-5f6809e09e"
+          "hero": "chicago-cea97c15a7"
         },
         {
           "name": "Crater Lake",
@@ -242,12 +242,12 @@
     },
     {
       "name": "Arctic",
-      "count": 20,
+      "count": 19,
       "hero": "arctic-lapland-f63534233a",
       "destinations": [
         {
           "name": "Arctic Lapland",
-          "count": 20,
+          "count": 19,
           "hero": "arctic-lapland-f63534233a"
         }
       ]
@@ -255,7 +255,7 @@
     {
       "name": "Africa",
       "count": 30,
-      "hero": "casablanca-07e38ab7bd",
+      "hero": "marrakech-7ebeb6b6cf",
       "destinations": [
         {
           "name": "Casablanca",
@@ -265,7 +265,7 @@
         {
           "name": "Marrakech",
           "count": 27,
-          "hero": "marrakech-7b7adba4d0"
+          "hero": "marrakech-7ebeb6b6cf"
         }
       ]
     },
@@ -1453,24 +1453,6 @@
       "camera": "26mm · f/1.5 · 1/37s · ISO 640",
       "model": "",
       "sourceFile": "IMG_9136.jpg",
-      "coords": "66.54° N, 25.85° E",
-      "noMansLand": false
-    },
-    {
-      "id": "arctic-lapland-c896aa8610",
-      "continent": "Arctic",
-      "destination": "Arctic Lapland",
-      "src": "assets/photos/arctic-lapland-c896aa8610.webp",
-      "thumb": "assets/thumbs/arctic-lapland-c896aa8610.webp",
-      "width": 1800,
-      "height": 1350,
-      "ratio": 1.333,
-      "orientation": "landscape",
-      "date": "2024.11.30",
-      "year": "2024",
-      "camera": "26mm · f/1.5 · 1/31s · ISO 500",
-      "model": "",
-      "sourceFile": "IMG_8948.JPG",
       "coords": "66.54° N, 25.85° E",
       "noMansLand": false
     },
