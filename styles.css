@@ -251,6 +251,20 @@ img { display: block; max-width: 100%; height: auto; }
   gap: clamp(52px, 7.5vw, 96px);
 }
 
+/* National parks index */
+.national-park-index { padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); background: linear-gradient(145deg, rgba(24, 36, 27, .86), rgba(11, 18, 13, .86)); }
+.national-park-index-head { text-align: center; margin-bottom: 28px; }
+.national-park-index-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; }
+.national-park-index-count { margin-top: 8px; color: var(--ink-sage); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+.national-park-index-count span { color: var(--accent-brass); padding: 0 7px; }
+.national-park-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.national-park-item { min-height: 82px; display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: end; column-gap: 9px; padding: 12px 13px; border: 1px solid var(--line); background: rgba(7, 12, 9, .38); }
+.national-park-number { grid-row: 1 / span 2; align-self: start; color: var(--accent-brass); font-size: 9px; letter-spacing: .12em; }
+.national-park-name { font-family: var(--serif); font-size: 1.08rem; line-height: 1.15; color: var(--ink-ivory); }
+.national-park-meta { margin-top: 7px; color: var(--ink-sage); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+.national-park-item.no-photos .national-park-name { color: var(--ink-soft); }
+.national-park-item.no-photos .national-park-meta { color: rgba(141, 156, 138, .62); }
+
 /* Iconic full-width uncropped plates (multiple allowed!) */
 .blog-iconic {
   width: 100%;
@@ -427,4 +441,7 @@ img { display: block; max-width: 100%; height: auto; }
   .hero-meta { display: none; }
   .hero-arrow { width: 56px; height: 82px; }
   .hero-arrow svg { width: 15px; height: 30px; }
+  .national-park-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .national-park-item { min-height: 76px; padding: 10px; grid-template-columns: 20px minmax(0, 1fr); }
+  .national-park-name { font-size: 1rem; }
 }

@@ -125,6 +125,7 @@ function hydrateNmlBanner() {
   if (pick) qs("#nmlBannerImg").style.backgroundImage = `url("${pick.src}")`;
   const nationalParksCover = state.photoById["grand-canyon-6eadadd9be"] || state.data.photos.find((p) => p.nationalParks);
   if (nationalParksCover) qs("#nationalParksBannerImg").style.backgroundImage = `url("${nationalParksCover.src}")`;
+  qs("#nationalParksSummary").textContent = `${(state.data.nationalParkNames || []).length} national parks · ${state.data.nationalParksCount || 0} photographs`;
 }
 
 function hydrateAbout() {
@@ -250,6 +251,33 @@ function capMeta(p, isNml) {
   return `<span class="blog-cap-meta${isNml ? " coords" : ""}">${bits.join(" · ") || "Wilderness"}</span>`;
 }
 
+function buildNationalParksIndex() {
+  const names = state.data.nationalParkNames || [];
+  const collectionCount = state.data.photos.filter((p) => p.nationalParks).length;
+  const section = document.createElement("section");
+  section.className = "national-park-index reveal in";
+  section.setAttribute("aria-label", "National parks visited");
+  section.innerHTML = `
+    <div class="national-park-index-head">
+      <p class="eyebrow">A Personal Atlas</p>
+      <h2 class="national-park-index-title">The parks I’ve visited</h2>
+      <p class="national-park-index-count">${names.length} parks <span>·</span> ${collectionCount} photographs in this collection</p>
+    </div>
+    <ul class="national-park-list"></ul>
+  `;
+  const list = section.querySelector(".national-park-list");
+  names.forEach((name, index) => {
+    const count = state.data.photos.filter((p) => p.nationalPark === name).length;
+    const item = document.createElement("li");
+    item.className = `national-park-item${count ? " has-photos" : " no-photos"}`;
+    item.innerHTML = `<span class="national-park-number">${String(index + 1).padStart(2, "0")}</span><span class="national-park-name"></span><span class="national-park-meta"></span>`;
+    item.querySelector(".national-park-name").textContent = name;
+    item.querySelector(".national-park-meta").textContent = count ? `${count} ${count === 1 ? "photo" : "photos"}` : "No photos in this archive yet";
+    list.appendChild(item);
+  });
+  return section;
+}
+
 function openAlbum(title, photos, isNml, returnTo) {
   state.returnTarget = returnTo;
   const contMeta = (state.poems.continents && state.poems.continents[title]) ||
@@ -282,6 +310,7 @@ function openAlbum(title, photos, isNml, returnTo) {
 
   const article = qs("#blogArticle");
   article.innerHTML = "";
+  if (title === "National Parks") article.appendChild(buildNationalParksIndex());
   const ordered = [];
   const pool = photos.slice();
 
