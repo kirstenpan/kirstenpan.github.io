@@ -214,6 +214,7 @@ img { display: block; max-width: 100%; height: auto; }
   transition: transform 0.55s var(--ease-aman), border-color 0.4s ease;
 }
 .album-card:hover { transform: translateY(-5px); border-color: var(--accent-brass-soft); }
+.album-card-arctic .album-card-media img { object-position: center bottom; }
 .album-card-media { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-deep); }
 .album-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-aman); }
 .album-card:hover .album-card-media img { transform: scale(1.05); }
@@ -313,6 +314,19 @@ img { display: block; max-width: 100%; height: auto; }
 .blog-cap-loc { font-family: var(--serif); font-size: 1.15rem; color: var(--ink-ivory); }
 .blog-cap-meta { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-sage); }
 .blog-cap-meta.coords { color: var(--accent-brass); }
+
+/* Album plates: large uncropped landscape frames with their words beneath. */
+.blog-gallery-plate {
+  width: 100%; margin: 0 auto clamp(44px, 7vw, 88px);
+  display: flex; flex-direction: column; align-items: center;
+}
+.blog-gallery-plate img {
+  display: block; width: 100%; height: auto; max-height: min(82vh, 1000px);
+  object-fit: contain; background: var(--bg-deep); border: 1px solid var(--line); cursor: pointer;
+}
+.blog-gallery-plate.is-portrait img { width: auto; max-width: 100%; max-height: min(78vh, 850px); }
+.blog-gallery-plate .blog-cap { width: 100%; }
+.blog-gallery-plate.is-portrait .blog-cap { max-width: 100%; }
 
 /* Editorial prose interlude */
 .blog-intro-prose {

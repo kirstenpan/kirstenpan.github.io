@@ -88,7 +88,7 @@
         },
         {
           "name": "Long Dong Silver",
-          "count": 11,
+          "count": 10,
           "hero": "grand-canyon-c84900062a"
         },
         {
@@ -103,8 +103,8 @@
         },
         {
           "name": "Mars Desert Research Station & Factory Butte",
-          "count": 4,
-          "hero": "grand-canyon-1f3e7dc386"
+          "count": 5,
+          "hero": "archive2-factorybutte-d8a5f"
         },
         {
           "name": "Miami & Everglades",
@@ -243,12 +243,12 @@
     {
       "name": "Arctic",
       "count": 19,
-      "hero": "arctic-lapland-f63534233a",
+      "hero": "arctic-lapland-ca726eedf2",
       "destinations": [
         {
           "name": "Arctic Lapland",
           "count": 19,
-          "hero": "arctic-lapland-f63534233a"
+          "hero": "arctic-lapland-ca726eedf2"
         }
       ]
     },
@@ -3244,7 +3244,7 @@
     {
       "id": "capitol-reef-9d927b67ee",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Mars Desert Research Station & Factory Butte",
       "src": "assets/photos/capitol-reef-9d927b67ee.webp",
       "thumb": "assets/thumbs/capitol-reef-9d927b67ee.webp",
       "width": 1012,

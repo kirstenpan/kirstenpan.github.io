@@ -257,6 +257,7 @@ function openContinentIndex(name) {
   qs("#contCoords").textContent = meta.coords || `${cont.destinations.length} albums`;
   qs("#contPoem").textContent = meta.poem || "";
   qs("#contHeroBg").style.backgroundImage = hero ? `url("${hero.src}")` : "none";
+  qs("#contHeroBg").style.backgroundPosition = name === "Arctic" ? "center bottom" : "center";
   qs("#contAlbumsHeading").textContent = `${cont.destinations.length} Albums in ${cont.name}`;
 
   const grid = qs("#albumsGrid");
@@ -265,14 +266,15 @@ function openContinentIndex(name) {
     const albumPhotos = state.data.photos.filter((p) => p.continent === cont.name && p.destination === d.name);
     const configuredCover = state.photoById[d.hero];
     const wideCover = albumPhotos.find((p) => p.ratio >= 1.2);
-    const dHero = d.name === "Arctic Lapland" ? state.photoById["arctic-lapland-f63534233a"]
+    const dHero = d.name === "Arctic Lapland" ? state.photoById["arctic-lapland-ca726eedf2"]
       : d.name === "Yosemite" ? state.photoById["yosemite-459af4d64b"]
       : d.name === "Chicago" ? state.photoById["chicago-cea97c15a7"]
       : d.name === "Marrakech" ? state.photoById["marrakech-7ebeb6b6cf"]
+      : d.name === "Mars Desert Research Station & Factory Butte" ? state.photoById["archive2-factorybutte-d8a5f"]
       : configuredCover && configuredCover.ratio >= 1.2 ? configuredCover
       : wideCover || configuredCover;
     const card = document.createElement("button");
-    card.className = "album-card reveal";
+    card.className = `album-card reveal${d.name === "Arctic Lapland" ? " album-card-arctic" : ""}`;
     card.innerHTML = `
       <div class="album-card-media">
         <img src="${dHero ? dHero.thumb : ""}" alt="${d.name}" loading="lazy" />
@@ -414,10 +416,11 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
   const configuredPhoto = configuredHero ? state.photoById[configuredHero.hero] : null;
   const specialHero = title === "No Man's Land" ? state.photoById["grand-canyon-c84900062a"]
     : title === "National Parks" ? state.photoById["grand-canyon-6eadadd9be"]
-    : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-f63534233a"]
+    : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-ca726eedf2"]
     : title === "Yosemite" ? state.photoById["yosemite-459af4d64b"]
     : title === "Chicago" ? state.photoById["chicago-cea97c15a7"]
     : title === "Marrakech" ? state.photoById["marrakech-7ebeb6b6cf"]
+    : title === "Mars Desert Research Station & Factory Butte" ? state.photoById["archive2-factorybutte-d8a5f"]
     : null;
   const hero = specialHero || (configuredPhoto && configuredPhoto.ratio >= 1.2
     ? configuredPhoto : (landscapes[0] || configuredPhoto || photos[0]));
@@ -428,6 +431,7 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
     : `${photos.length} Photographs`;
   qs("#albumPoem").textContent = contMeta.poem || snippetAt(0);
   qs("#albumHeroBg").style.backgroundImage = hero ? `url("${hero.src}")` : "none";
+  qs("#albumHeroBg").style.backgroundPosition = title === "Arctic Lapland" || title === "Arctic · North Pole" ? "center bottom" : "center";
   qs("#slimTitle").textContent = title;
   const backLabel = returnTo === "continent" && state.activeContinent ? state.activeContinent.name : "Atlas";
   qs("#albumBackLabel").textContent = `Back to ${backLabel}`;
@@ -466,7 +470,7 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
     const i = pool.findIndex((x) => x.id === p.id);
     if (i >= 0) pool.splice(i, 1);
 
-    if (idx === 0 && pool.length > 0) {
+    if (!isNml && idx === 0 && pool.length > 0) {
       const prose = document.createElement("p");
       prose.className = "blog-intro-prose reveal";
       prose.textContent = `“${contMeta.poem || snippetAt(1)}”`;
@@ -475,54 +479,23 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
   });
 
 
-  // 2. Alternate uncropped editorial photo + side prose rows and uncropped 2-up gallery pairs
-  let i = 0, si = 0, flip = false;
-  while (i < pool.length) {
-    // Every 3rd beat: uncropped 2-up pair
-    if (si % 3 === 1 && i + 1 < pool.length) {
-      const a = pool[i++], b = pool[i++];
-      ordered.push(a, b);
-      const pair = document.createElement("div");
-      pair.className = "blog-pair reveal";
-      [a, b].forEach((p) => {
-        const fig = document.createElement("figure");
-        fig.innerHTML = `
-          <img src="${p.src}" alt="${photoTitle(p)}" loading="lazy" />
-          <figcaption class="blog-cap">
-            <span class="blog-cap-loc">${photoTitle(p)}</span>
-            ${capMeta(p, isNml)}
-          </figcaption>
-        `;
-        fig.querySelector("img").addEventListener("click", () => openLightbox(ordered, ordered.indexOf(p)));
-        pair.appendChild(fig);
-      });
-      article.appendChild(pair);
-    } else {
-      const p = pool[i++];
-      ordered.push(p);
-      const row = document.createElement("section");
-      row.className = `blog-split${flip ? " reverse" : ""} reveal`;
-      row.innerHTML = `
-        <div class="split-photo">
-          <img src="${p.src}" alt="${photoTitle(p)}" loading="lazy" />
-          <figcaption class="blog-cap">
-            <span class="blog-cap-loc">${photoTitle(p)}</span>
-            ${capMeta(p, isNml)}
-          </figcaption>
-        </div>
-        <div class="split-prose">
-          <p class="eyebrow">${isNml ? "Field Coordinate" : p.continent}</p>
-          <h3>${photoTitle(p)}</h3>
-          <div class="split-rule"></div>
-          <p class="verse">“${p.poem || snippetAt(si)}”</p>
-        </div>
-      `;
-      row.querySelector("img").addEventListener("click", () => openLightbox(ordered, ordered.indexOf(p)));
-      article.appendChild(row);
-      flip = !flip;
-    }
-    si++;
-  }
+  // Show each remaining plate at its natural aspect ratio, with the caption underneath.
+  // Landscape photographs lead the gallery; portrait originals stay intact and centered.
+  pool.sort((a, b) => b.ratio - a.ratio);
+  pool.forEach((p) => {
+    ordered.push(p);
+    const fig = document.createElement("figure");
+    fig.className = `blog-gallery-plate reveal${p.ratio >= 1.2 ? " is-landscape" : " is-portrait"}`;
+    fig.innerHTML = `
+      <img src="${p.src}" alt="${photoTitle(p)}" loading="lazy" />
+      <figcaption class="blog-cap">
+        <span class="blog-cap-loc">${photoTitle(p)}</span>
+        ${capMeta(p, isNml)}
+      </figcaption>
+    `;
+    fig.querySelector("img").addEventListener("click", () => openLightbox(ordered, ordered.indexOf(p)));
+    article.appendChild(fig);
+  });
 
   const albumParams = new URLSearchParams();
   albumParams.set("from", returnTo);
