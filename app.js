@@ -255,7 +255,12 @@ function openContinentIndex(name) {
   const grid = qs("#albumsGrid");
   grid.innerHTML = "";
   for (const d of cont.destinations) {
-    const dHero = state.photoById[d.hero];
+    const albumPhotos = state.data.photos.filter((p) => p.continent === cont.name && p.destination === d.name);
+    const configuredCover = state.photoById[d.hero];
+    const wideCover = albumPhotos.find((p) => p.ratio >= 1.2);
+    const dHero = d.name === "Arctic Lapland" ? state.photoById["arctic-lapland-f63534233a"]
+      : configuredCover && configuredCover.ratio >= 1.2 ? configuredCover
+      : wideCover || configuredCover;
     const card = document.createElement("button");
     card.className = "album-card reveal";
     card.innerHTML = `
@@ -391,16 +396,18 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
   const contMeta = (state.poems.continents && state.poems.continents[title]) ||
                    (state.activeContinent && state.poems.continents && state.poems.continents[state.activeContinent.name]) || {};
 
-  // Pick widest iconic landscape for the album hero
+  // Use a wide landscape for regular album covers. Arctic keeps its explicitly selected cover.
   const landscapes = photos.filter((p) => p.ratio >= 1.2);
   const configuredHero = state.data.continents
     .flatMap((continent) => continent.destinations)
     .find((destination) => destination.name === title);
+  const configuredPhoto = configuredHero ? state.photoById[configuredHero.hero] : null;
   const specialHero = title === "No Man's Land" ? state.photoById["grand-canyon-c84900062a"]
     : title === "National Parks" ? state.photoById["grand-canyon-6eadadd9be"]
     : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-f63534233a"]
     : null;
-  const hero = specialHero || (configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]));
+  const hero = specialHero || (configuredPhoto && configuredPhoto.ratio >= 1.2
+    ? configuredPhoto : (landscapes[0] || configuredPhoto || photos[0]));
 
   qs("#albumTitle").textContent = title;
   qs("#albumEyebrow").textContent = title === "No Man's Land" ? "Remote Coordinates · Wild Earth"

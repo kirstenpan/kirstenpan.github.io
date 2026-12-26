@@ -1,9 +1,9 @@
 {
-  "totalPhotos": 574,
+  "totalPhotos": 578,
   "continents": [
     {
       "name": "North America",
-      "count": 359,
+      "count": 361,
       "hero": "grand-teton-9854637a27",
       "destinations": [
         {
@@ -14,7 +14,7 @@
         {
           "name": "Arches & Moab",
           "count": 6,
-          "hero": "arches-moab-d300d40fa4"
+          "hero": "arches-moab-093b4188e6"
         },
         {
           "name": "Area 51",
@@ -22,24 +22,24 @@
           "hero": "north-america-d47b867db4"
         },
         {
-          "name": "Big Sur & Carmel",
-          "count": 13,
-          "hero": "big-sur-carmel-35bb00ec68"
-        },
-        {
           "name": "Bryce Canyon",
           "count": 2,
           "hero": "bryce-canyon-dadec46f01"
         },
         {
+          "name": "Capitol Reef",
+          "count": 9,
+          "hero": "capitol-reef-b14b82696c"
+        },
+        {
           "name": "Cherry Springs",
           "count": 6,
-          "hero": "cherry-springs-0831bbb822"
+          "hero": "cherry-springs-f0ba8225c1"
         },
         {
           "name": "Chicago",
           "count": 22,
-          "hero": "chicago-cea97c15a7"
+          "hero": "chicago-5f6809e09e"
         },
         {
           "name": "Crater Lake",
@@ -83,7 +83,7 @@
         },
         {
           "name": "Long Dong Silver",
-          "count": 12,
+          "count": 2,
           "hero": "grand-canyon-c84900062a"
         },
         {
@@ -98,17 +98,17 @@
         },
         {
           "name": "Mars Desert Research Station & Factory Butte",
-          "count": 1,
-          "hero": "no-man-s-land-60a39d57e3"
+          "count": 2,
+          "hero": "grand-canyon-1f3e7dc386"
         },
         {
           "name": "Miami & Everglades",
-          "count": 11,
-          "hero": "miami-everglades-4dc7a827f5"
+          "count": 13,
+          "hero": "miami-everglades-0e0a8377ca"
         },
         {
           "name": "Mojave",
-          "count": 15,
+          "count": 13,
           "hero": "mojave-421a7ff9ed"
         },
         {
@@ -142,6 +142,11 @@
           "hero": "page-horseshoe-bend-8ec318c7a4"
         },
         {
+          "name": "Pebble Beach & Carmel-by-the-Sea",
+          "count": 13,
+          "hero": "big-sur---carmel-6da91259d3"
+        },
+        {
           "name": "Portland, Maine",
           "count": 9,
           "hero": "portland-maine-073e2e562c"
@@ -158,18 +163,18 @@
         },
         {
           "name": "Sequoia & Sierra",
-          "count": 2,
-          "hero": "sequoia-sierra-b6e47f710c"
+          "count": 4,
+          "hero": "mojave-bc2268bc91"
         },
         {
           "name": "Southern California",
           "count": 3,
-          "hero": "north-america-7ff363cc86"
+          "hero": "southern-california-3b6b014b41"
         },
         {
           "name": "Utah",
           "count": 5,
-          "hero": "north-america-04c3ea5844"
+          "hero": "north-america-881dc140ce"
         },
         {
           "name": "Washington, D.C.",
@@ -179,7 +184,7 @@
         {
           "name": "White Sands",
           "count": 11,
-          "hero": "white-sands-upload-img-5753"
+          "hero": "white-sands-327d877f7f"
         },
         {
           "name": "Yellowstone",
@@ -189,7 +194,7 @@
         {
           "name": "Yosemite",
           "count": 11,
-          "hero": "yosemite-459af4d64b"
+          "hero": "yosemite-49a9915231"
         }
       ]
     },
@@ -232,12 +237,12 @@
     },
     {
       "name": "Arctic",
-      "count": 18,
+      "count": 20,
       "hero": "arctic-lapland-f63534233a",
       "destinations": [
         {
           "name": "Arctic Lapland",
-          "count": 18,
+          "count": 20,
           "hero": "arctic-lapland-f63534233a"
         }
       ]
@@ -282,12 +287,12 @@
         {
           "name": "Qatar",
           "count": 3,
-          "hero": "qatar-f40618c3d0"
+          "hero": "qatar-d82908beeb"
         },
         {
           "name": "Wuhan",
           "count": 12,
-          "hero": "wuhan-f88cab7dbd"
+          "hero": "wuhan-68bed62d21"
         }
       ]
     },
@@ -297,14 +302,14 @@
       "hero": "caribbean-5fe1f9a69b",
       "destinations": [
         {
-          "name": "Puerto Rico",
-          "count": 7,
-          "hero": "caribbean-064390682b"
-        },
-        {
           "name": "Jamaica",
           "count": 4,
           "hero": "caribbean-2a428c8ae1"
+        },
+        {
+          "name": "Puerto Rico",
+          "count": 7,
+          "hero": "caribbean-5fe1f9a69b"
         },
         {
           "name": "Virgin Islands",
@@ -2957,7 +2962,8 @@
       "model": "",
       "sourceFile": "IMG_8493.JPG",
       "coords": "59.33° N, 18.07° E",
-      "noMansLand": false
+      "noMansLand": false,
+      "caption": "Nobel Prize Museum"
     },
     {
       "id": "stockholm-8d97159cf3",
@@ -2993,26 +2999,6 @@
       "model": "",
       "sourceFile": "IMG_3406.JPG",
       "coords": "44.44° N, 68.37° W",
-      "noMansLand": false,
-      "nationalPark": "Acadia",
-      "nationalParks": true
-    },
-    {
-      "id": "acadia-national-park-58a7e695bb",
-      "continent": "North America",
-      "destination": "Acadia National Park",
-      "src": "assets/photos/acadia-national-park-58a7e695bb.webp",
-      "thumb": "assets/thumbs/acadia-national-park-58a7e695bb.webp",
-      "width": 1800,
-      "height": 1350,
-      "ratio": 1.333,
-      "orientation": "landscape",
-      "date": "2024.07.06",
-      "year": "2024",
-      "camera": "24mm · f/1.8 · 1/938s · ISO 80",
-      "model": "",
-      "sourceFile": "IMG_6294.HEIC",
-      "coords": "44.33° N, 68.19° W",
       "noMansLand": false,
       "nationalPark": "Acadia",
       "nationalParks": true
@@ -3193,7 +3179,7 @@
     {
       "id": "big-sur-carmel-35bb00ec68",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur-carmel-35bb00ec68.webp",
       "thumb": "assets/thumbs/big-sur-carmel-35bb00ec68.webp",
       "width": 1305,
@@ -3252,7 +3238,7 @@
     {
       "id": "capitol-reef-00bc0d4e4f",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-00bc0d4e4f.webp",
       "thumb": "assets/thumbs/capitol-reef-00bc0d4e4f.webp",
       "width": 1350,
@@ -3291,7 +3277,7 @@
     {
       "id": "capitol-reef-9f0f517a92",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-9f0f517a92.webp",
       "thumb": "assets/thumbs/capitol-reef-9f0f517a92.webp",
       "width": 1350,
@@ -3312,7 +3298,7 @@
     {
       "id": "capitol-reef-b14b82696c",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-b14b82696c.webp",
       "thumb": "assets/thumbs/capitol-reef-b14b82696c.webp",
       "width": 5712,
@@ -3333,7 +3319,7 @@
     {
       "id": "capitol-reef-c82998bd41",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-c82998bd41.webp",
       "thumb": "assets/thumbs/capitol-reef-c82998bd41.webp",
       "width": 1800,
@@ -3353,7 +3339,7 @@
     {
       "id": "capitol-reef-f2fca80f7a",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-f2fca80f7a.webp",
       "thumb": "assets/thumbs/capitol-reef-f2fca80f7a.webp",
       "width": 1350,
@@ -3373,7 +3359,7 @@
     {
       "id": "capitol-reef-f5fcae4d16",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-f5fcae4d16.webp",
       "thumb": "assets/thumbs/capitol-reef-f5fcae4d16.webp",
       "width": 1012,
@@ -4021,7 +4007,7 @@
     {
       "id": "grand-canyon-c21397c8d2",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Mars Desert Research Station & Factory Butte",
       "src": "assets/photos/grand-canyon-c21397c8d2.webp",
       "thumb": "assets/thumbs/grand-canyon-c21397c8d2.webp",
       "width": 1800,
@@ -6930,7 +6916,7 @@
     {
       "id": "big-sur---carmel-aee8fe0218",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-aee8fe0218.webp",
       "thumb": "assets/thumbs/big-sur---carmel-aee8fe0218.webp",
       "width": 4284,
@@ -7562,7 +7548,7 @@
     {
       "id": "capitol-reef-d6da8c0c50",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-d6da8c0c50.webp",
       "thumb": "assets/thumbs/capitol-reef-d6da8c0c50.webp",
       "width": 5712,
@@ -7675,7 +7661,7 @@
     {
       "id": "big-sur---carmel-6da91259d3",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-6da91259d3.webp",
       "thumb": "assets/thumbs/big-sur---carmel-6da91259d3.webp",
       "width": 4032,
@@ -7996,7 +7982,7 @@
     {
       "id": "big-sur---carmel-4c8ec3cec4",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-4c8ec3cec4.webp",
       "thumb": "assets/thumbs/big-sur---carmel-4c8ec3cec4.webp",
       "width": 3024,
@@ -8014,7 +8000,7 @@
     {
       "id": "big-sur---carmel-66b32a0e91",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-66b32a0e91.webp",
       "thumb": "assets/thumbs/big-sur---carmel-66b32a0e91.webp",
       "width": 4032,
@@ -8281,7 +8267,7 @@
     {
       "id": "big-sur---carmel-9f8b8eb9f2",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-9f8b8eb9f2.webp",
       "thumb": "assets/thumbs/big-sur---carmel-9f8b8eb9f2.webp",
       "width": 5712,
@@ -8299,7 +8285,7 @@
     {
       "id": "big-sur---carmel-c56e8f626f",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-c56e8f626f.webp",
       "thumb": "assets/thumbs/big-sur---carmel-c56e8f626f.webp",
       "width": 4284,
@@ -8335,7 +8321,7 @@
     {
       "id": "capitol-reef-56d23cb109",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-56d23cb109.webp",
       "thumb": "assets/thumbs/capitol-reef-56d23cb109.webp",
       "width": 4284,
@@ -8545,7 +8531,7 @@
     {
       "id": "big-sur---carmel-8291a9a0dd",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-8291a9a0dd.webp",
       "thumb": "assets/thumbs/big-sur---carmel-8291a9a0dd.webp",
       "width": 5712,
@@ -8599,7 +8585,7 @@
     {
       "id": "mojave-bc2268bc91",
       "continent": "North America",
-      "destination": "Mojave",
+      "destination": "Sequoia & Sierra",
       "src": "assets/photos/mojave-bc2268bc91.webp",
       "thumb": "assets/thumbs/mojave-bc2268bc91.webp",
       "width": 4032,
@@ -8612,7 +8598,9 @@
       "model": "",
       "sourceFile": "IMG_8764.JPG",
       "coords": "35.98° N, 118.60° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalPark": "Sequoia",
+      "nationalParks": true
     },
     {
       "id": "denmark-54207c1fbe",
@@ -8713,7 +8701,7 @@
     {
       "id": "big-sur---carmel-c45255d020",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-c45255d020.webp",
       "thumb": "assets/thumbs/big-sur---carmel-c45255d020.webp",
       "width": 5712,
@@ -8749,7 +8737,7 @@
     {
       "id": "capitol-reef-236b88f7f7",
       "continent": "North America",
-      "destination": "Long Dong Silver",
+      "destination": "Capitol Reef",
       "src": "assets/photos/capitol-reef-236b88f7f7.webp",
       "thumb": "assets/thumbs/capitol-reef-236b88f7f7.webp",
       "width": 5712,
@@ -9372,7 +9360,7 @@
     {
       "id": "big-sur---carmel-7a58a46d1d",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-7a58a46d1d.heic",
       "thumb": "assets/photos/big-sur---carmel-7a58a46d1d.heic",
       "width": 4284,
@@ -9634,7 +9622,7 @@
     {
       "id": "big-sur---carmel-64eb028c6a",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-64eb028c6a.webp",
       "thumb": "assets/thumbs/big-sur---carmel-64eb028c6a.webp",
       "width": 4284,
@@ -9712,8 +9700,8 @@
       "id": "acadia-national-park-2bbd7cfd1a",
       "continent": "North America",
       "destination": "Acadia National Park",
-      "src": "assets/photos/acadia-national-park-2bbd7cfd1a.heic",
-      "thumb": "assets/photos/acadia-national-park-2bbd7cfd1a.heic",
+      "src": "assets/photos/acadia-national-park-2bbd7cfd1a.webp",
+      "thumb": "assets/thumbs/acadia-national-park-2bbd7cfd1a.webp",
       "width": 4032,
       "height": 3024,
       "ratio": 1.333,
@@ -9845,7 +9833,7 @@
     {
       "id": "mojave-0b0df0267c",
       "continent": "North America",
-      "destination": "Mojave",
+      "destination": "Sequoia & Sierra",
       "src": "assets/photos/mojave-0b0df0267c.webp",
       "thumb": "assets/thumbs/mojave-0b0df0267c.webp",
       "width": 3024,
@@ -9858,7 +9846,9 @@
       "model": "",
       "sourceFile": "IMG_8744.JPG",
       "coords": "35.98° N, 118.60° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalPark": "Sequoia",
+      "nationalParks": true
     },
     {
       "id": "north-america-43cd4be258",
@@ -9939,7 +9929,7 @@
     {
       "id": "big-sur---carmel-3ab65f4fa5",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-3ab65f4fa5.webp",
       "thumb": "assets/thumbs/big-sur---carmel-3ab65f4fa5.webp",
       "width": 4284,
@@ -10549,7 +10539,7 @@
     {
       "id": "big-sur---carmel-71f2c48a67",
       "continent": "North America",
-      "destination": "Big Sur & Carmel",
+      "destination": "Pebble Beach & Carmel-by-the-Sea",
       "src": "assets/photos/big-sur---carmel-71f2c48a67.webp",
       "thumb": "assets/thumbs/big-sur---carmel-71f2c48a67.webp",
       "width": 4284,
@@ -11111,6 +11101,103 @@
       "nationalPark": "Crater Lake",
       "nationalParks": true,
       "caption": "Open sky over the crater rim"
+    },
+    {
+      "id": "archive2-acadia",
+      "continent": "North America",
+      "destination": "Acadia National Park",
+      "src": "assets/photos/archive2-acadia.jpg",
+      "thumb": "assets/thumbs/archive2-acadia.webp",
+      "width": 1106,
+      "height": 880,
+      "ratio": 1.257,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "acadia.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Rocky coast at Acadia",
+      "nationalPark": "Acadia",
+      "nationalParks": true
+    },
+    {
+      "id": "archive2-arctic",
+      "continent": "Arctic",
+      "destination": "Arctic Lapland",
+      "src": "assets/photos/archive2-arctic.jpg",
+      "thumb": "assets/thumbs/archive2-arctic.webp",
+      "width": 1206,
+      "height": 889,
+      "ratio": 1.357,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "arctic.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Arctic Circle sign in Rovaniemi"
+    },
+    {
+      "id": "archive2-arctic2",
+      "continent": "Arctic",
+      "destination": "Arctic Lapland",
+      "src": "assets/photos/archive2-arctic2.jpg",
+      "thumb": "assets/thumbs/archive2-arctic2.webp",
+      "width": 1206,
+      "height": 883,
+      "ratio": 1.366,
+      "orientation": "landscape",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "arctic2.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "At Santa Claus Village"
+    },
+    {
+      "id": "archive2-miami",
+      "continent": "North America",
+      "destination": "Miami & Everglades",
+      "src": "assets/photos/archive2-miami.jpg",
+      "thumb": "assets/thumbs/archive2-miami.webp",
+      "width": 1067,
+      "height": 1481,
+      "ratio": 0.72,
+      "orientation": "portrait",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "miami.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "A quiet Miami lounge"
+    },
+    {
+      "id": "archive2-miami2",
+      "continent": "North America",
+      "destination": "Miami & Everglades",
+      "src": "assets/photos/archive2-miami2.jpg",
+      "thumb": "assets/thumbs/archive2-miami2.webp",
+      "width": 1029,
+      "height": 1377,
+      "ratio": 0.747,
+      "orientation": "portrait",
+      "date": "",
+      "year": "",
+      "camera": "",
+      "model": "",
+      "sourceFile": "miami2.jpg",
+      "coords": "",
+      "noMansLand": false,
+      "caption": "Courtyard in Miami"
     }
   ],
   "noMansLandCount": 30,
@@ -11122,7 +11209,7 @@
     "grand-canyon-1f3e7dc386",
     "new-mexico-647be90580"
   ],
-  "nationalParksCount": 149,
+  "nationalParksCount": 151,
   "nationalParkNames": [
     "Crater Lake",
     "Death Valley",
