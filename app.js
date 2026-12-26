@@ -10,7 +10,8 @@ const state = {
   heroSlides: [],
   heroIndex: 0,
   activeContinent: null,
-  returnTarget: "home", // "home" | "continent"
+  returnTarget: "home", // "home" | "continent" | "parentAlbum"
+  parentAlbum: null,
   lightboxList: [],
   lightboxIndex: 0,
   rotationDeg: 0
@@ -43,27 +44,15 @@ async function init() {
 
 /* ================= HERO ================= */
 function pickHeroFrames() {
-  const preferred = ["Grand Teton", "No Man's Land", "Yosemite", "Yellowstone", "Death Valley", "White Sands"];
-  const featuredByDestination = new Map(
-    state.data.continents.flatMap((continent) => continent.destinations.map((destination) => [destination.name, destination.hero]))
-  );
-  const chosen = [];
-  const used = new Set();
-  for (const d of preferred) {
-    if (d === "No Man's Land") {
-      const cover = state.data.continents.flatMap((continent) => continent.destinations)
-        .find((destination) => destination.name === d);
-      const candidate = cover && state.photoById[cover.hero];
-      if (candidate && !used.has(candidate.id)) { chosen.push(candidate); used.add(candidate.id); }
-      continue;
-    }
-    const featured = state.photoById[featuredByDestination.get(d)];
-    const candidate = featured && featured.destination === d
-      ? featured
-      : state.data.photos.find((p) => p.destination === d && p.ratio >= 1.25 && !used.has(p.id));
-    if (candidate && !used.has(candidate.id)) { chosen.push(candidate); used.add(candidate.id); }
-  }
-  return chosen;
+  const preferredIds = [
+    "grand-teton-9d7a4fae88",       // Jackson Lake and the Teton Range
+    "grand-canyon-c84900062a",      // User-selected No Man's Land cover
+    "acadia-national-park-fc6b13bbdf", // Rugged Atlantic coast
+    "yellowstone-523525610d",       // Yellowstone lakeshore
+    "death-valley-6f20164cf2",      // Death Valley basin
+    "north-america-d47b867db4"      // Area 51 high desert basin
+  ];
+  return preferredIds.map((id) => state.photoById[id]).filter(Boolean);
 }
 
 function photoTitle(p) {
@@ -78,6 +67,9 @@ function buildHero() {
     const img = document.createElement("img");
     img.src = p.src;
     img.alt = photoTitle(p);
+    img.loading = "eager";
+    img.decoding = "async";
+    img.fetchPriority = idx === 0 ? "high" : "auto";
     img.className = "hero-slide" + (idx === 0 ? " active" : "");
     stage.appendChild(img);
   });
@@ -92,7 +84,7 @@ function buildHero() {
     void next.offsetWidth;
     next.classList.add("active");
     updateHeroMeta(state.heroIndex);
-  }, 12000);
+  }, 10000);
 }
 
 function updateHeroMeta(i) {
@@ -169,8 +161,9 @@ function arriveWithCurtain(name, mode) {
 
   let hero = null;
   if (mode === "nml") {
-    hero = state.data.photos.find((p) => p.noMansLand && p.destination === "No Man's Land" && p.ratio >= 1.2) ||
-           state.data.photos.find((p) => p.noMansLand);
+    const cover = state.data.continents.flatMap((continent) => continent.destinations)
+      .find((destination) => destination.name === "No Man's Land");
+    hero = (cover && state.photoById[cover.hero]) || state.data.photos.find((p) => p.noMansLand);
   } else {
     const cont = state.data.continents.find((c) => c.name === name);
     hero = cont ? state.photoById[cont.hero] : null;
@@ -225,6 +218,10 @@ function openContinentIndex(name) {
       </div>
     `;
     card.addEventListener("click", () => {
+      if (d.name === "No Man's Land") {
+        openAlbum(d.name, state.data.photos.filter((p) => p.noMansLand), true, "continent");
+        return;
+      }
       const photos = state.data.photos.filter((p) => p.continent === cont.name && p.destination === d.name);
       openAlbum(d.name, photos, false, "continent");
     });
@@ -242,13 +239,11 @@ function snippetAt(idx) {
 }
 
 function capMeta(p, isNml) {
-  if (isNml) {
-    return `<span class="blog-cap-meta coords">${p.coords || "Wilderness"}</span>`;
-  }
   const bits = [];
+  if (isNml && p.coords) bits.push(p.coords);
   if (p.camera) bits.push(p.camera);
   if (p.date) bits.push(p.date);
-  return `<span class="blog-cap-meta">${bits.join(" · ")}</span>`;
+  return `<span class="blog-cap-meta${isNml ? " coords" : ""}">${bits.join(" · ") || "Wilderness"}</span>`;
 }
 
 function openAlbum(title, photos, isNml, returnTo) {
@@ -304,6 +299,37 @@ function openAlbum(title, photos, isNml, returnTo) {
     }
   });
 
+  if (title === "No Man's Land") {
+    const area51Photos = state.data.photos.filter((p) => p.continent === "North America" && p.destination === "Area 51");
+    const area51 = state.data.continents.flatMap((continent) => continent.destinations)
+      .find((destination) => destination.name === "Area 51");
+    const area51Cover = area51 && state.photoById[area51.hero];
+    if (area51Photos.length && area51Cover) {
+      const link = document.createElement("button");
+      link.className = "area51-jump";
+      link.type = "button";
+      link.innerHTML = `
+        <img src="${area51Cover.thumb}" alt="" loading="lazy" />
+        <span class="area51-jump-copy">
+          <span class="eyebrow">North America · ${area51Photos.length} photographs</span>
+          <strong>Explore Area 51</strong>
+          <span>Rachel, Nevada · Extraterrestrial Highway</span>
+        </span>
+        <span class="area51-jump-arrow" aria-hidden="true">→</span>
+      `;
+      link.addEventListener("click", () => {
+        state.parentAlbum = {
+          title: "No Man's Land",
+          photos: state.data.photos.filter((p) => p.noMansLand),
+          isNml: true,
+          returnTo: state.returnTarget
+        };
+        openAlbum("Area 51", area51Photos, false, "parentAlbum");
+      });
+      article.appendChild(link);
+    }
+  }
+
   // 2. Alternate uncropped editorial photo + side prose rows and uncropped 2-up gallery pairs
   let i = 0, si = 0, flip = false;
   while (i < pool.length) {
@@ -358,6 +384,12 @@ function openAlbum(title, photos, isNml, returnTo) {
 }
 
 function goBackFromAlbum() {
+  if (state.returnTarget === "parentAlbum" && state.parentAlbum) {
+    const parent = state.parentAlbum;
+    state.parentAlbum = null;
+    openAlbum(parent.title, parent.photos, parent.isNml, parent.returnTo);
+    return;
+  }
   if (state.returnTarget === "continent" && state.activeContinent) {
     showView("#viewContinent");
   } else {
