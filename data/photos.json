@@ -1,5 +1,5 @@
 {
-  "totalPhotos": 566,
+  "totalPhotos": 565,
   "continents": [
     {
       "name": "North America",
@@ -38,12 +38,12 @@
         },
         {
           "name": "Chicago",
-          "count": 23,
+          "count": 22,
           "hero": "chicago-cea97c15a7"
         },
         {
           "name": "Death Valley",
-          "count": 14,
+          "count": 15,
           "hero": "death-valley-277b430bd5"
         },
         {
@@ -227,13 +227,13 @@
     },
     {
       "name": "Arctic",
-      "count": 19,
+      "count": 18,
       "hero": "arctic-lapland-9f3774907e",
       "destinations": [
         {
           "name": "Arctic Lapland",
-          "count": 19,
-          "hero": "arctic-lapland-24f150ac0f"
+          "count": 18,
+          "hero": "arctic-lapland-f63534233a"
         }
       ]
     },
@@ -1294,8 +1294,8 @@
     },
     {
       "id": "arctic-lapland-24f150ac0f",
-      "continent": "Arctic",
-      "destination": "Arctic Lapland",
+      "continent": "North America",
+      "destination": "Death Valley",
       "src": "assets/photos/arctic-lapland-24f150ac0f.webp",
       "thumb": "assets/thumbs/arctic-lapland-24f150ac0f.webp",
       "width": 3024,
@@ -1308,7 +1308,8 @@
       "model": "",
       "sourceFile": "IMG_8997.JPG",
       "coords": "66.54° N, 25.85° E",
-      "noMansLand": false
+      "noMansLand": false,
+      "caption": "Death Valley"
     },
     {
       "id": "arctic-lapland-50809ac548",
@@ -1398,7 +1399,8 @@
       "model": "",
       "sourceFile": "IMG_9169.JPG",
       "coords": "66.50° N, 25.73° E",
-      "noMansLand": false
+      "noMansLand": false,
+      "caption": "Bear Meat Soup"
     },
     {
       "id": "arctic-lapland-9f3774907e",
@@ -3038,7 +3040,8 @@
       "model": "",
       "sourceFile": "IMG_2552.JPG",
       "coords": "38.61° N, 109.61° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "arches-moab-a3f52573ae",
@@ -3056,7 +3059,8 @@
       "model": "",
       "sourceFile": "IMG_2561.JPG",
       "coords": "38.63° N, 109.59° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "arches-moab-a778176dd2",
@@ -3074,7 +3078,8 @@
       "model": "",
       "sourceFile": "IMG_2571.JPG",
       "coords": "38.64° N, 109.60° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "arches-moab-d300d40fa4",
@@ -3092,7 +3097,8 @@
       "model": "",
       "sourceFile": "IMG_2622.jpg",
       "coords": "38.69° N, 109.54° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "archive-08e6c58677",
@@ -3201,7 +3207,8 @@
       "model": "",
       "sourceFile": "IMG_2849.JPG",
       "coords": "37.66° N, 112.16° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "bryce-canyon-dadec46f01",
@@ -3219,8 +3226,9 @@
       "model": "",
       "sourceFile": "IMG_2866.JPG",
       "coords": "37.62° N, 112.17° W",
-      "noMansLand": true,
-      "caption": "Hoodoo amphitheater"
+      "noMansLand": false,
+      "caption": "Hoodoo amphitheater",
+      "nationalParks": true
     },
     {
       "id": "capitol-reef-00bc0d4e4f",
@@ -3601,7 +3609,8 @@
       "model": "",
       "sourceFile": "IMG_8973.DNG",
       "coords": "41.66° N, 77.82° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "cherry-springs-71b6ce486e",
@@ -3619,7 +3628,8 @@
       "model": "",
       "sourceFile": "IMG_8979.DNG",
       "coords": "41.66° N, 77.82° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "cherry-springs-c44d89e3b2",
@@ -3637,7 +3647,8 @@
       "model": "",
       "sourceFile": "IMG_8977.DNG",
       "coords": "41.66° N, 77.82° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "cherry-springs-f0ba8225c1",
@@ -3655,7 +3666,8 @@
       "model": "",
       "sourceFile": "IMG_8971.DNG",
       "coords": "41.66° N, 77.82° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "cherry-springs-1c096e8b15",
@@ -3673,7 +3685,8 @@
       "model": "",
       "sourceFile": "IMG_9023.HEIC",
       "coords": "41.88° N, 77.51° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "cherry-springs-86bee4bfe4",
@@ -3691,7 +3704,8 @@
       "model": "",
       "sourceFile": "IMG_9034.HEIC",
       "coords": "41.88° N, 77.50° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "chicago-3de4cb8144",
@@ -3709,24 +3723,6 @@
       "model": "",
       "sourceFile": "IMG_0918.JPG",
       "coords": "41.85° N, 87.62° W",
-      "noMansLand": false
-    },
-    {
-      "id": "chicago-1f171a1637",
-      "continent": "North America",
-      "destination": "Chicago",
-      "src": "assets/photos/chicago-1f171a1637.webp",
-      "thumb": "assets/thumbs/chicago-1f171a1637.webp",
-      "width": 1350,
-      "height": 1800,
-      "ratio": 0.75,
-      "orientation": "portrait",
-      "date": "2025.10.12",
-      "year": "2025",
-      "camera": "20mm · f/2.2 · 1/60s · ISO 320",
-      "model": "",
-      "sourceFile": "IMG_1194.JPG",
-      "coords": "41.88° N, 87.62° W",
       "noMansLand": false
     },
     {
@@ -3964,7 +3960,8 @@
       "model": "Canon EOS 77D",
       "sourceFile": "IMG_2171 2.jpg",
       "coords": "",
-      "noMansLand": true
+      "noMansLand": true,
+      "caption": "Mars Desert Research Station & Factory Butte · North America"
     },
     {
       "id": "grand-canyon-6eadadd9be",
@@ -3982,7 +3979,8 @@
       "model": "",
       "sourceFile": "IMG_3015.jpg",
       "coords": "36.06° N, 112.11° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "grand-canyon-c21397c8d2",
@@ -4146,7 +4144,8 @@
       "model": "",
       "sourceFile": "IMG_7560.JPG",
       "coords": "40.47° N, 121.51° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "miami-580a749d95",
@@ -6301,7 +6300,8 @@
       "model": "",
       "sourceFile": "IMG_5664.HEIC",
       "coords": "32.79° N, 106.24° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "white-sands-12d8da7234",
@@ -6319,7 +6319,8 @@
       "model": "",
       "sourceFile": "IMG_5714.HEIC",
       "coords": "32.79° N, 106.24° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "white-sands-362f0fdfb1",
@@ -6337,7 +6338,8 @@
       "model": "",
       "sourceFile": "IMG_5771.HEIC",
       "coords": "32.81° N, 106.26° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "white-sands-6a1fb5f673",
@@ -6355,7 +6357,8 @@
       "model": "",
       "sourceFile": "IMG_5602.HEIC",
       "coords": "32.79° N, 106.24° W",
-      "noMansLand": true
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "yellowstone-20d4aba05a",
@@ -6845,7 +6848,8 @@
       "model": "",
       "sourceFile": "IMG_2616.JPG",
       "coords": "38.69° N, 109.53° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "guangzhou-b1009ec13f",
@@ -7010,7 +7014,8 @@
       "model": "",
       "sourceFile": "IMG_7553.JPG",
       "coords": "40.42° N, 121.53° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "las-vegas-bbe5825967",
@@ -8807,8 +8812,8 @@
       "id": "chicago-c1ead0397a",
       "continent": "North America",
       "destination": "Chicago",
-      "src": "assets/photos/chicago-c1ead0397a.heic",
-      "thumb": "assets/photos/chicago-c1ead0397a.heic",
+      "src": "assets/photos/chicago-c1ead0397a.webp",
+      "thumb": "assets/thumbs/chicago-c1ead0397a.webp",
       "width": 1440,
       "height": 1080,
       "ratio": 1.333,
@@ -8843,8 +8848,8 @@
       "id": "chicago-813118be81",
       "continent": "North America",
       "destination": "Chicago",
-      "src": "assets/photos/chicago-813118be81.heic",
-      "thumb": "assets/photos/chicago-813118be81.heic",
+      "src": "assets/photos/chicago-813118be81.webp",
+      "thumb": "assets/thumbs/chicago-813118be81.webp",
       "width": 1440,
       "height": 1080,
       "ratio": 1.333,
@@ -9061,8 +9066,8 @@
       "id": "chicago-d7acab4346",
       "continent": "North America",
       "destination": "Chicago",
-      "src": "assets/photos/chicago-d7acab4346.heic",
-      "thumb": "assets/photos/chicago-d7acab4346.heic",
+      "src": "assets/photos/chicago-d7acab4346.webp",
+      "thumb": "assets/thumbs/chicago-d7acab4346.webp",
       "width": 3072,
       "height": 4096,
       "ratio": 0.75,
@@ -9109,7 +9114,8 @@
       "model": "",
       "sourceFile": "IMG_5739.HEIC",
       "coords": "32.79° N, 106.24° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "mojave-6c33db0d02",
@@ -10262,7 +10268,8 @@
       "model": "",
       "sourceFile": "IMG_7563.jpg",
       "coords": "40.47° N, 121.51° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "lassen-volcanic-5666aaefdb",
@@ -10280,7 +10287,8 @@
       "model": "",
       "sourceFile": "IMG_7577.JPG",
       "coords": "40.47° N, 121.51° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "arches---moab-d0b7bbba05",
@@ -10298,7 +10306,8 @@
       "model": "",
       "sourceFile": "IMG_2619.JPG",
       "coords": "38.69° N, 109.54° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "nationalParks": true
     },
     {
       "id": "big-sur---carmel-71f2c48a67",
@@ -10556,7 +10565,8 @@
       "sourceFile": "IMG_5295.HEIC",
       "coords": "",
       "noMansLand": false,
-      "caption": ""
+      "caption": "",
+      "nationalParks": true
     },
     {
       "id": "white-sands-upload-img-5296",
@@ -10575,7 +10585,8 @@
       "sourceFile": "IMG_5296.HEIC",
       "coords": "",
       "noMansLand": false,
-      "caption": ""
+      "caption": "",
+      "nationalParks": true
     },
     {
       "id": "white-sands-upload-img-5318",
@@ -10594,7 +10605,8 @@
       "sourceFile": "IMG_5318.HEIC",
       "coords": "",
       "noMansLand": false,
-      "caption": ""
+      "caption": "",
+      "nationalParks": true
     },
     {
       "id": "white-sands-upload-img-5401",
@@ -10613,7 +10625,8 @@
       "sourceFile": "IMG_5401.HEIC",
       "coords": "",
       "noMansLand": false,
-      "caption": ""
+      "caption": "",
+      "nationalParks": true
     },
     {
       "id": "white-sands-upload-img-5438",
@@ -10632,7 +10645,8 @@
       "sourceFile": "IMG_5438.HEIC",
       "coords": "",
       "noMansLand": false,
-      "caption": ""
+      "caption": "",
+      "nationalParks": true
     },
     {
       "id": "white-sands-upload-img-5753",
@@ -10651,16 +10665,18 @@
       "sourceFile": "IMG_5753.jpg",
       "coords": "",
       "noMansLand": false,
-      "caption": "White Sands dunes at sunset"
+      "caption": "White Sands dunes at sunset",
+      "nationalParks": true
     }
   ],
-  "noMansLandCount": 48,
+  "noMansLandCount": 30,
   "homeHeroIds": [
     "mojave-421a7ff9ed",
     "yellowstone-f23475ffdf",
     "grand-canyon-c84900062a",
+    "grand-teton-b6845873fe",
     "grand-canyon-1f3e7dc386",
-    "grand-canyon-c21397c8d2",
     "new-mexico-647be90580"
-  ]
+  ],
+  "nationalParksCount": 30
 }

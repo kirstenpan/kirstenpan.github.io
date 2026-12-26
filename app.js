@@ -123,6 +123,8 @@ function hydrateNmlBanner() {
   const nml = state.data.photos.filter((p) => p.noMansLand && p.ratio >= 1.2);
   const pick = state.photoById["grand-canyon-c84900062a"] || nml[0];
   if (pick) qs("#nmlBannerImg").style.backgroundImage = `url("${pick.src}")`;
+  const nationalParksCover = state.photoById["grand-canyon-6eadadd9be"] || state.data.photos.find((p) => p.nationalParks);
+  if (nationalParksCover) qs("#nationalParksBannerImg").style.backgroundImage = `url("${nationalParksCover.src}")`;
 }
 
 function hydrateAbout() {
@@ -162,6 +164,8 @@ function arriveWithCurtain(name, mode) {
   let hero = null;
   if (mode === "nml") {
     hero = state.photoById["grand-canyon-c84900062a"] || state.data.photos.find((p) => p.noMansLand);
+  } else if (mode === "national-parks") {
+    hero = state.photoById["grand-canyon-6eadadd9be"] || state.data.photos.find((p) => p.nationalParks);
   } else {
     const cont = state.data.continents.find((c) => c.name === name);
     hero = cont ? state.photoById[cont.hero] : null;
@@ -175,6 +179,8 @@ function arriveWithCurtain(name, mode) {
   setTimeout(() => {
     if (mode === "nml") {
       openAlbum("No Man's Land", state.data.photos.filter((p) => p.noMansLand), true, "home");
+    } else if (mode === "national-parks") {
+      openAlbum("National Parks", state.data.photos.filter((p) => p.nationalParks), true, "home");
     } else if (name === "Arctic") {
       const arcticPhotos = state.data.photos.filter((p) => p.continent === "Arctic");
       openAlbum("Arctic · North Pole", arcticPhotos, false, "home");
@@ -207,7 +213,7 @@ function openContinentIndex(name) {
     const card = document.createElement("button");
     card.className = "album-card reveal";
     card.innerHTML = `
-      <div class="album-card-media">
+      <div class="album-card-media${d.name === "Arctic Lapland" ? " full-frame" : ""}">
         <img src="${dHero ? dHero.thumb : ""}" alt="${d.name}" loading="lazy" />
       </div>
       <div class="album-card-body">
@@ -254,11 +260,18 @@ function openAlbum(title, photos, isNml, returnTo) {
   const configuredHero = state.data.continents
     .flatMap((continent) => continent.destinations)
     .find((destination) => destination.name === title);
-  const specialHero = title === "No Man's Land" ? state.photoById["grand-canyon-c84900062a"] : null;
+  const specialHero = title === "No Man's Land" ? state.photoById["grand-canyon-c84900062a"]
+    : title === "National Parks" ? state.photoById["grand-canyon-6eadadd9be"]
+    : title === "Arctic Lapland" || title === "Arctic · North Pole" ? state.photoById["arctic-lapland-f63534233a"]
+    : null;
   const hero = specialHero || (configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]));
+  const albumHeroBg = qs("#albumHeroBg");
+  albumHeroBg.classList.toggle("full-frame", title === "Arctic Lapland" || title === "Arctic · North Pole");
 
   qs("#albumTitle").textContent = title;
-  qs("#albumEyebrow").textContent = isNml ? "Remote Coordinates · Wild Earth" : `${photos.length} Photographs`;
+  qs("#albumEyebrow").textContent = title === "No Man's Land" ? "Remote Coordinates · Wild Earth"
+    : title === "National Parks" ? "National Parks · Special Collection"
+    : `${photos.length} Photographs`;
   qs("#albumPoem").textContent = contMeta.poem || snippetAt(0);
   qs("#albumHeroBg").style.backgroundImage = hero ? `url("${hero.src}")` : "none";
   qs("#slimTitle").textContent = title;
@@ -436,6 +449,7 @@ function bindEvents() {
   qs("#heroNext").addEventListener("click", () => stepHero(1));
   qs("#scrollCue").addEventListener("click", goAtlas);
   qs("#openNmlBtn").addEventListener("click", () => arriveWithCurtain("No Man's Land", "nml"));
+  qs("#openNationalParksBtn").addEventListener("click", () => arriveWithCurtain("National Parks", "national-parks"));
   qs("#navAbout").addEventListener("click", () => showView("#viewAbout"));
 
   qsa(".continent").forEach((node) => {
