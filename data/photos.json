@@ -3,7 +3,7 @@
   "continents": [
     {
       "name": "North America",
-      "count": 363,
+      "count": 350,
       "hero": "grand-teton-9854637a27",
       "destinations": [
         {
@@ -30,11 +30,6 @@
           "name": "Bryce Canyon",
           "count": 2,
           "hero": "bryce-canyon-dadec46f01"
-        },
-        {
-          "name": "Caribbean",
-          "count": 13,
-          "hero": "caribbean-5fe1f9a69b"
         },
         {
           "name": "Cherry Springs",
@@ -187,11 +182,6 @@
           "hero": "yosemite-459af4d64b"
         },
         {
-          "name": "No Man's Land",
-          "count": 48,
-          "hero": "grand-canyon-c84900062a"
-        },
-        {
           "name": "Mount Whitney",
           "count": 2,
           "hero": "sequoia-sierra-b6e47f710c"
@@ -293,6 +283,28 @@
           "name": "Wuhan",
           "count": 12,
           "hero": "wuhan-f88cab7dbd"
+        }
+      ]
+    },
+    {
+      "name": "South America",
+      "count": 13,
+      "hero": "caribbean-5fe1f9a69b",
+      "destinations": [
+        {
+          "name": "Puerto Rico",
+          "count": 7,
+          "hero": "caribbean-064390682b"
+        },
+        {
+          "name": "Jamaica",
+          "count": 4,
+          "hero": "caribbean-2a428c8ae1"
+        },
+        {
+          "name": "Virgin Islands",
+          "count": 2,
+          "hero": "caribbean-2227f247a2"
         }
       ]
     }
@@ -3282,7 +3294,8 @@
       "model": "",
       "sourceFile": "IMG_2825.JPG",
       "coords": "38.28° N, 111.13° W",
-      "noMansLand": false
+      "noMansLand": false,
+      "caption": "Capitol Reef"
     },
     {
       "id": "capitol-reef-c82998bd41",
@@ -3340,8 +3353,8 @@
     },
     {
       "id": "caribbean-2a428c8ae1",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Jamaica",
       "src": "assets/photos/caribbean-2a428c8ae1.webp",
       "thumb": "assets/thumbs/caribbean-2a428c8ae1.webp",
       "width": 1350,
@@ -3358,8 +3371,8 @@
     },
     {
       "id": "caribbean-e50ea2aaee",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Jamaica",
       "src": "assets/photos/caribbean-e50ea2aaee.webp",
       "thumb": "assets/thumbs/caribbean-e50ea2aaee.webp",
       "width": 1350,
@@ -3376,8 +3389,8 @@
     },
     {
       "id": "caribbean-f983b51f27",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Jamaica",
       "src": "assets/photos/caribbean-f983b51f27.webp",
       "thumb": "assets/thumbs/caribbean-f983b51f27.webp",
       "width": 1350,
@@ -3394,8 +3407,8 @@
     },
     {
       "id": "caribbean-ff3fb829aa",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Jamaica",
       "src": "assets/photos/caribbean-ff3fb829aa.webp",
       "thumb": "assets/thumbs/caribbean-ff3fb829aa.webp",
       "width": 1350,
@@ -3412,8 +3425,8 @@
     },
     {
       "id": "caribbean-064390682b",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-064390682b.webp",
       "thumb": "assets/thumbs/caribbean-064390682b.webp",
       "width": 1350,
@@ -3430,8 +3443,8 @@
     },
     {
       "id": "caribbean-5620e3f96c",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-5620e3f96c.webp",
       "thumb": "assets/thumbs/caribbean-5620e3f96c.webp",
       "width": 1350,
@@ -3448,8 +3461,8 @@
     },
     {
       "id": "caribbean-5c5cd8e02f",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-5c5cd8e02f.webp",
       "thumb": "assets/thumbs/caribbean-5c5cd8e02f.webp",
       "width": 1350,
@@ -3466,8 +3479,8 @@
     },
     {
       "id": "caribbean-5edcbd2ec5",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-5edcbd2ec5.webp",
       "thumb": "assets/thumbs/caribbean-5edcbd2ec5.webp",
       "width": 1350,
@@ -3484,8 +3497,8 @@
     },
     {
       "id": "caribbean-5fe1f9a69b",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-5fe1f9a69b.webp",
       "thumb": "assets/thumbs/caribbean-5fe1f9a69b.webp",
       "width": 1800,
@@ -3502,8 +3515,8 @@
     },
     {
       "id": "caribbean-9d861c8e39",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-9d861c8e39.webp",
       "thumb": "assets/thumbs/caribbean-9d861c8e39.webp",
       "width": 1350,
@@ -3520,8 +3533,8 @@
     },
     {
       "id": "caribbean-e018cd197e",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Puerto Rico",
       "src": "assets/photos/caribbean-e018cd197e.webp",
       "thumb": "assets/thumbs/caribbean-e018cd197e.webp",
       "width": 1350,
@@ -3538,8 +3551,8 @@
     },
     {
       "id": "caribbean-2227f247a2",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Virgin Islands",
       "src": "assets/photos/caribbean-2227f247a2.webp",
       "thumb": "assets/thumbs/caribbean-2227f247a2.webp",
       "width": 1800,
@@ -3556,8 +3569,8 @@
     },
     {
       "id": "caribbean-944a5a74d2",
-      "continent": "North America",
-      "destination": "Caribbean",
+      "continent": "South America",
+      "destination": "Virgin Islands",
       "src": "assets/photos/caribbean-944a5a74d2.webp",
       "thumb": "assets/thumbs/caribbean-944a5a74d2.webp",
       "width": 1800,
@@ -3987,7 +4000,8 @@
       "model": "Canon EOS 77D",
       "sourceFile": "IMG_2216 2.jpg",
       "coords": "",
-      "noMansLand": true
+      "noMansLand": true,
+      "caption": "Factory Butte"
     },
     {
       "id": "grand-canyon-c84900062a",

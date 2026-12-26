@@ -84,6 +84,11 @@ img { display: block; max-width: 100%; height: auto; }
 /* ================= HERO ================= */
 .hero { position: relative; width: 100%; height: 100vh; min-height: 600px; overflow: hidden; background: var(--bg-deep); }
 .hero-stage { position: absolute; inset: 0; }
+.hero-arrow { position: absolute; z-index: 7; top: 50%; transform: translateY(-50%); width: 54px; height: 82px; display: grid; place-items: center; padding: 0; border: 0; color: rgba(236,230,216,.66); background: transparent; cursor: pointer; transition: color .25s ease, opacity .25s ease; opacity: .72; }
+.hero-arrow:hover, .hero-arrow:focus-visible { color: var(--ink-ivory); opacity: 1; outline: none; }
+.hero-arrow svg { width: 13px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.hero-arrow-prev { left: clamp(12px, 2.8vw, 42px); }
+.hero-arrow-next { right: clamp(12px, 2.8vw, 42px); }
 .hero-slide {
   position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover;
   opacity: 0; transform: scale(1); transition: opacity 2.4s ease-in-out;
@@ -154,7 +159,7 @@ img { display: block; max-width: 100%; height: auto; }
 .map-frame { max-width: 1120px; margin: 0 auto; padding: clamp(18px, 3vw, 42px); border: 1px solid var(--line); background: var(--bg-card); }
 .world-map { width: 100%; height: auto; display: block; }
 .graticule line { stroke: rgba(236, 230, 216, 0.05); stroke-width: 0.8; stroke-dasharray: 3 7; }
-.continent path { transition: fill 0.4s ease, stroke 0.4s ease; }
+.continent path { transition: fill 0.4s ease, stroke 0.4s ease; stroke-linejoin: round; stroke-linecap: round; }
 .continent.visited { cursor: pointer; }
 .continent.visited path { fill: #1b2c20; stroke: rgba(196, 174, 130, 0.5); stroke-width: 1.05; }
 .continent.visited.arctic-band path { fill: #1c2e28; stroke: rgba(206, 224, 218, 0.52); }
@@ -417,4 +422,6 @@ img { display: block; max-width: 100%; height: auto; }
   .lb-caption { flex-direction: column; align-items: flex-start; }
   .lb-specs, .lb-date { text-align: left; }
   .hero-meta { display: none; }
+  .hero-arrow { width: 38px; height: 58px; }
+  .hero-arrow svg { width: 10px; height: 20px; }
 }

@@ -73,19 +73,20 @@ function buildHero() {
     stage.appendChild(img);
   });
   updateHeroMeta(0);
-  setInterval(() => {
-    const slides = qsa(".hero-slide");
-    if (!slides.length) return;
-    slides[state.heroIndex].classList.remove("active");
-    slides[state.heroIndex].style.transform = "scale(1.08)";
-    state.heroIndex = (state.heroIndex + 1) % slides.length;
-    const next = slides[state.heroIndex];
-    next.style.transform = "";
-    next.classList.remove("active");
-    void next.offsetWidth;
-    next.classList.add("active");
-    updateHeroMeta(state.heroIndex);
-  }, 10000);
+  setInterval(() => stepHero(1), 10000);
+}
+
+function stepHero(direction) {
+  const slides = qsa(".hero-slide");
+  if (slides.length < 2) return;
+  slides[state.heroIndex].classList.remove("active");
+  state.heroIndex = (state.heroIndex + direction + slides.length) % slides.length;
+  const next = slides[state.heroIndex];
+  next.style.transform = "";
+  next.classList.remove("active");
+  void next.offsetWidth;
+  next.classList.add("active");
+  updateHeroMeta(state.heroIndex);
 }
 
 function updateHeroMeta(i) {
@@ -120,9 +121,7 @@ function hydrateAtlas() {
 
 function hydrateNmlBanner() {
   const nml = state.data.photos.filter((p) => p.noMansLand && p.ratio >= 1.2);
-  const nmlCover = state.data.continents.flatMap((continent) => continent.destinations)
-    .find((destination) => destination.name === "No Man's Land");
-  const pick = (nmlCover && state.photoById[nmlCover.hero]) || nml[0];
+  const pick = state.photoById["grand-canyon-c84900062a"] || nml[0];
   if (pick) qs("#nmlBannerImg").style.backgroundImage = `url("${pick.src}")`;
 }
 
@@ -162,9 +161,7 @@ function arriveWithCurtain(name, mode) {
 
   let hero = null;
   if (mode === "nml") {
-    const cover = state.data.continents.flatMap((continent) => continent.destinations)
-      .find((destination) => destination.name === "No Man's Land");
-    hero = (cover && state.photoById[cover.hero]) || state.data.photos.find((p) => p.noMansLand);
+    hero = state.photoById["grand-canyon-c84900062a"] || state.data.photos.find((p) => p.noMansLand);
   } else {
     const cont = state.data.continents.find((c) => c.name === name);
     hero = cont ? state.photoById[cont.hero] : null;
@@ -257,7 +254,8 @@ function openAlbum(title, photos, isNml, returnTo) {
   const configuredHero = state.data.continents
     .flatMap((continent) => continent.destinations)
     .find((destination) => destination.name === title);
-  const hero = configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]);
+  const specialHero = title === "No Man's Land" ? state.photoById["grand-canyon-c84900062a"] : null;
+  const hero = specialHero || (configuredHero ? state.photoById[configuredHero.hero] : (landscapes[0] || photos[0]));
 
   qs("#albumTitle").textContent = title;
   qs("#albumEyebrow").textContent = isNml ? "Remote Coordinates · Wild Earth" : `${photos.length} Photographs`;
@@ -434,6 +432,8 @@ function bindEvents() {
   const goAtlas = () => { showView("#viewHome"); setTimeout(() => qs("#atlasSection").scrollIntoView({ behavior: "smooth" }), 120); };
   qs("#navAtlas").addEventListener("click", goAtlas);
   qs("#enterAtlasBtn").addEventListener("click", goAtlas);
+  qs("#heroPrev").addEventListener("click", () => stepHero(-1));
+  qs("#heroNext").addEventListener("click", () => stepHero(1));
   qs("#scrollCue").addEventListener("click", goAtlas);
   qs("#openNmlBtn").addEventListener("click", () => arriveWithCurtain("No Man's Land", "nml"));
   qs("#navAbout").addEventListener("click", () => showView("#viewAbout"));

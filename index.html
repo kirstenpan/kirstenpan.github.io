@@ -32,6 +32,12 @@
   <main id="viewHome" class="view view-active">
     <section class="hero" id="hero">
       <div class="hero-stage" id="heroStage"></div>
+      <button class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous featured photograph">
+        <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 4 20l16 18" /></svg>
+      </button>
+      <button class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next featured photograph">
+        <svg viewBox="0 0 24 40" aria-hidden="true"><path d="m4 2 16 18L4 38" /></svg>
+      </button>
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-content">
@@ -98,23 +104,23 @@
 
           <!-- North America -->
           <g class="continent visited" data-continent="North America" tabindex="0" role="button" aria-label="Explore North America">
-            <path d="M84,126 L128,100 L198,92 L256,104 L288,134 L268,158 L250,178 L272,198 L244,226 L218,246 L204,268 L224,284 L236,298 L220,306 L194,284 L172,256 L154,230 L126,214 L108,192 L92,166 L72,148 Z" />
+            <path d="M84 126 C99 110 114 100 132 98 C157 94 178 88 201 94 C223 99 245 102 263 115 C280 127 293 140 284 154 C275 168 254 174 252 184 C250 194 269 196 268 205 C267 216 244 224 235 238 C226 250 211 258 207 273 C203 287 225 291 233 301 C222 310 208 303 196 292 C181 277 174 259 161 241 C148 223 129 217 117 201 C105 185 99 169 85 156 C74 146 72 136 84 126 Z" />
             <path d="M294,82 L348,76 L362,104 L334,128 L302,116 Z" class="island" />
             <path d="M242,270 L264,272 L268,280 L246,279 Z" class="island" />
             <text x="176" y="192" class="continent-label">North America</text>
             <text x="176" y="210" class="continent-count" data-count-for="North America">—</text>
           </g>
 
-          <!-- South America (WIP) -->
-          <g class="continent wip" data-continent="South America" tabindex="0" role="button" aria-label="South America — waiting to be explored">
-            <path d="M250,308 L294,304 L336,332 L348,368 L322,410 L294,448 L272,472 L258,460 L264,416 L246,378 L234,342 Z" />
+          <!-- South America -->
+          <g class="continent visited" data-continent="South America" tabindex="0" role="button" aria-label="Explore South America">
+            <path d="M250 308 C266 300 284 302 300 309 C317 316 335 330 342 349 C352 374 337 399 323 420 C310 439 298 461 279 478 C268 488 256 478 257 462 C258 442 265 424 260 404 C254 384 241 364 236 346 C231 330 238 314 250 308 Z" />
             <text x="292" y="376" class="continent-label">South America</text>
-            <text x="292" y="393" class="continent-count">WIP</text>
+            <text x="292" y="393" class="continent-count" data-count-for="South America">—</text>
           </g>
 
           <!-- Europe -->
           <g class="continent visited" data-continent="Europe" tabindex="0" role="button" aria-label="Explore Europe">
-            <path d="M446,142 L478,116 L516,104 L548,118 L560,148 L544,178 L516,192 L494,196 L468,206 L444,194 L436,172 Z" />
+            <path d="M446 142 C455 129 467 118 481 112 C498 105 514 101 529 108 C544 115 555 130 559 145 C563 160 551 177 540 185 C527 194 510 195 496 197 C480 199 468 209 455 204 C444 199 435 186 436 173 C437 160 438 151 446 142 Z" />
             <path d="M432,156 L444,152 L446,170 L432,172 Z" class="island" />
             <path d="M416,118 L434,114 L438,126 L420,128 Z" class="island" />
             <text x="498" y="156" class="continent-label">Europe</text>
@@ -123,7 +129,7 @@
 
           <!-- Africa -->
           <g class="continent visited" data-continent="Africa" tabindex="0" role="button" aria-label="Explore Africa">
-            <path d="M440,222 L498,214 L554,232 L584,264 L574,308 L552,354 L528,406 L500,418 L478,378 L466,326 L432,292 L422,256 Z" />
+            <path d="M440 222 C458 214 480 211 500 216 C523 221 544 229 560 244 C576 259 584 278 578 299 C571 324 557 349 546 373 C535 394 522 415 504 420 C488 423 478 404 473 385 C466 360 466 337 453 317 C441 299 424 285 422 264 C419 246 425 231 440 222 Z" />
             <path d="M578,364 L592,368 L586,398 L572,390 Z" class="island" />
             <text x="506" y="304" class="continent-label">Africa</text>
             <text x="506" y="322" class="continent-count" data-count-for="Africa">—</text>
@@ -131,7 +137,7 @@
 
           <!-- Asia -->
           <g class="continent visited" data-continent="Asia" tabindex="0" role="button" aria-label="Explore Asia">
-            <path d="M556,118 L628,102 L724,108 L808,130 L842,160 L806,192 L788,226 L760,254 L732,278 L704,262 L674,294 L646,286 L628,254 L588,244 L562,218 L550,182 Z" />
+            <path d="M556 118 C580 109 604 103 630 102 C662 101 692 107 721 108 C750 109 780 118 807 130 C826 138 844 150 842 163 C840 176 820 183 807 193 C796 203 795 220 785 232 C770 249 751 267 732 279 C716 278 708 264 699 265 C684 269 671 291 653 293 C641 293 634 274 626 261 C617 246 595 245 582 235 C568 223 557 205 552 189 C547 173 548 134 556 118 Z" />
             <path d="M808,214 L824,218 L820,244 L802,240 Z" class="island" />
             <path d="M726,302 L768,310 L764,322 L724,316 Z" class="island" />
             <text x="692" y="194" class="continent-label">Asia</text>
@@ -140,7 +146,7 @@
 
           <!-- Oceania (WIP) -->
           <g class="continent wip" data-continent="Oceania" tabindex="0" role="button" aria-label="Oceania — waiting to be explored">
-            <path d="M768,344 L826,338 L866,366 L868,404 L832,426 L782,414 L758,384 Z" />
+            <path d="M768 344 C786 339 807 336 825 340 C844 344 861 357 868 374 C875 391 865 409 849 419 C832 430 808 424 790 419 C774 415 760 401 757 385 C754 369 756 352 768 344 Z" />
             <path d="M894,416 L908,426 L898,452 L884,442 Z" class="island" />
             <text x="815" y="384" class="continent-label">Oceania</text>
             <text x="815" y="401" class="continent-count">WIP</text>
@@ -148,7 +154,7 @@
 
           <!-- Antarctica (WIP) -->
           <g class="continent wip" data-continent="Antarctica" tabindex="0" role="button" aria-label="Antarctica — waiting to be explored">
-            <path d="M180,498 L286,486 L402,492 L528,482 L660,490 L772,486 L844,504 L806,522 L222,522 Z" />
+            <path d="M180 504 C218 492 251 486 286 488 C326 490 363 495 402 493 C445 491 487 482 528 484 C572 486 616 492 660 491 C701 490 739 485 772 488 C802 491 827 498 844 506 C818 519 794 525 764 524 L237 524 C213 522 194 516 180 504 Z" />
             <text x="512" y="509" class="continent-label">Antarctica · Waiting to be explored</text>
           </g>
         </svg>
