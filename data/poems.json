@@ -4,10 +4,10 @@
     "title": "About Me",
     "subtitle": "Traveler · Observer · Quiet Collector of Light",
     "paragraphs": [
-      "I’m Kirsten Pan, who is a data engineer in New York City by day, a painter by instinct, and a traveler drawn to the roads less traveled. My everyday life is built on structure and logic. Photography is how I step outside of that grid.",
-      "After driving down a treacherous, dust road in the middle of nowhere, I turned off the engine and stepped out of the car. Instantly, the world went completely silent. No traffic, no wind in the trees, no birds, nothing but me and the bare earth beneath my feet.",
-      "Standing beneath that vast night sky triggered what psychologists call the sublime, which is a potent state of awe that forces the mind to expand beyond its usual frame of reference. It brings on a quiet ego dissolution, shrinking my sense of personal identity against the sheer scale of the earth. With no audience left and no social mask to wear, my nervous system finally dropped its guard. What came out was pure catharsis, a rush of fear, and tears that released all the hypervigilance and quiet tension I’d been carrying, even long after coming home.",
-      "That pull toward the absolute edge of the world is why my dream destination is Antarctica: the last great wilderness, where ice, wind, and unfiltered light still write all the rules."
+      "Hi, I’m Kirsten Pan, who is a data engineer in New York City by day, a runner by dawn, a painter by instinct, and a traveler drawn to quiet, out-of-the-way places. My daily life is built on structure and logic. Photography is how I step outside of that grid.",
+      "Every time after driving down a rough, dusty road into no man’s land, I turned off the engine and stepped out of the car. Instantly, the world went completely silent. No traffic, no wind in the trees, no birds, nothing; but me, the bare ground beneath my feet, and a giant butte rising straight up in front of me. In that moment, I moved from doing to existing.",
+      "Standing under that huge night sky with something so massive looming in the dark made me feel overwhelmingly small in this universe. With no one watching and no role left to play, I finally dropped my guard. Then a sudden wave of fear and tears hit me; the tears aren't sadness, they're recognition. Such feeling even stayed with me long after I got home.",
+      "That pull toward the edge of the world is why my dream destination is Antarctica, where the last great wilderness, where ice, wind, and pure light still write all the rules."
     ]
   },
   "continents": {
@@ -48,7 +48,7 @@
   ],
   "wip": {
     "Antarctica": "Waiting to be explored. A continent of blue ice, cathedral silence, and light that never sets — reserved for a future chapter.",
-    "Oceania": "Waiting to be explored. Distant coasts, southern stars, and open water still unwritten on this atlas.",
+    "Oceania": "Waiting to be explored. Distant coasts, southern stars, and open water still unwritten on this map.",
     "South America": "Waiting to be explored. Granite towers, high clouds, and winds waiting patiently at the edge of the map."
   }
 }

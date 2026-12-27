@@ -30,7 +30,7 @@ async function init() {
   state.data.photos.forEach((p) => { state.photoById[p.id] = p; });
 
   buildHero();
-  hydrateAtlas();
+  hydrateMap();
   hydrateNmlBanner();
   hydrateAbout();
   bindEvents();
@@ -98,8 +98,8 @@ function updateHeroMeta(i) {
   qs("#heroCounter").textContent = `${String(i + 1).padStart(2, "0")} / ${String(state.heroSlides.length).padStart(2, "0")}`;
 }
 
-/* ================= ATLAS & CARDS ================= */
-function hydrateAtlas() {
+/* ================= MAP & CARDS ================= */
+function hydrateMap() {
   const strip = qs("#continentStrip");
   strip.innerHTML = "";
   for (const cont of state.data.continents) {
@@ -327,7 +327,7 @@ function buildNationalParksIndex(photos) {
   directory.setAttribute("aria-label", "National parks visited");
   directory.innerHTML = `
     <div class="national-park-index-head">
-      <p class="eyebrow">A Personal Atlas</p>
+      <p class="eyebrow">A Personal Map</p>
       <h2 class="national-park-index-title">The parks I’ve visited</h2>
       <p class="national-park-index-count">${names.length} parks <span>·</span> ${collectionCount} photographs in this collection</p>
     </div>
@@ -433,7 +433,7 @@ function openAlbum(title, photos, isNml, returnTo, routeOverride = null) {
   qs("#albumHeroBg").style.backgroundImage = hero ? `url("${hero.src}")` : "none";
   qs("#albumHeroBg").style.backgroundPosition = title === "Arctic Lapland" || title === "Arctic · North Pole" ? "center bottom" : "center";
   qs("#slimTitle").textContent = title;
-  const backLabel = returnTo === "continent" && state.activeContinent ? state.activeContinent.name : "Atlas";
+  const backLabel = returnTo === "continent" && state.activeContinent ? state.activeContinent.name : "Map";
   qs("#albumBackLabel").textContent = `Back to ${backLabel}`;
   qs("#slimBack").textContent = `← ${backLabel}`;
   qs("#albumBackBottom").textContent = `← Back to ${backLabel}`;
@@ -509,7 +509,7 @@ function goBackFromAlbum() {
     showView("#viewContinent", `continent/${encodeURIComponent(state.activeContinent.name)}`);
   } else {
     showView("#viewHome", "home");
-    setTimeout(() => qs("#atlasSection").scrollIntoView({ behavior: "smooth" }), 120);
+    setTimeout(() => qs("#mapSection").scrollIntoView({ behavior: "smooth" }), 120);
   }
 }
 
@@ -572,7 +572,7 @@ function bindEvents() {
 
   qs("#navHome").addEventListener("click", () => showView("#viewHome"));
   qs("#contBack").addEventListener("click", () => showView("#viewHome"));
-  qs("#contBackBottom").addEventListener("click", () => { showView("#viewHome"); setTimeout(() => qs("#atlasSection").scrollIntoView({ behavior: "smooth" }), 120); });
+  qs("#contBackBottom").addEventListener("click", () => { showView("#viewHome"); setTimeout(() => qs("#mapSection").scrollIntoView({ behavior: "smooth" }), 120); });
   qs("#aboutBack").addEventListener("click", () => showView("#viewHome"));
 
   qs("#albumBack").addEventListener("click", goBackFromAlbum);
@@ -581,9 +581,9 @@ function bindEvents() {
   qs("#slimTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   qs("#albumTopBottom").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  const goAtlas = () => { showView("#viewHome"); setTimeout(() => qs("#atlasSection").scrollIntoView({ behavior: "smooth" }), 120); };
-  qs("#navAtlas").addEventListener("click", goAtlas);
-  qs("#enterAtlasBtn").addEventListener("click", goAtlas);
+  const goMap = () => { showView("#viewHome"); setTimeout(() => qs("#mapSection").scrollIntoView({ behavior: "smooth" }), 120); };
+  qs("#navMap").addEventListener("click", goMap);
+  qs("#enterMapBtn").addEventListener("click", goMap);
   qs("#continentPrev").addEventListener("click", () => scrollContinentCards(-1));
   qs("#continentNext").addEventListener("click", () => scrollContinentCards(1));
   qs("#continentStrip").addEventListener("keydown", (event) => {
@@ -594,7 +594,7 @@ function bindEvents() {
   });
   qs("#heroPrev").addEventListener("click", () => stepHero(-1));
   qs("#heroNext").addEventListener("click", () => stepHero(1));
-  qs("#scrollCue").addEventListener("click", goAtlas);
+  qs("#scrollCue").addEventListener("click", goMap);
   qs("#openNmlBtn").addEventListener("click", () => arriveWithCurtain("No Man's Land", "nml"));
   qs("#openNationalParksBtn").addEventListener("click", () => arriveWithCurtain("National Parks", "national-parks"));
   qs("#navAbout").addEventListener("click", () => showView("#viewAbout"));
